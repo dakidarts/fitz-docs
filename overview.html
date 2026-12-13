@@ -47,7 +47,7 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>14 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -91,7 +91,7 @@ python scripts/build_i18n.py    # regenerate the public-site language bundle</co
 # -&gt; dist/fitz-dakidarts-1.0.0.zip / fitz-codester-1.0.0.zip / fitz-demo-1.0.0.zip</code></pre>
 <p>The Dakidarts archive stamps <code>config/edition.py</code> with <code>LOCKED = True</code>; settings honour the marker over every environment override. Full manual: <code>docs/</code> (internal) generated to the public site in <code>documentations/</code> (https://fitz.dakidarts.com).</p>
 <h2 id="deployment">Deployment</h2>
-<p>Gunicorn + Nginx on the Dakidarts VPS: app at <code>/srv/fitz</code>, Gunicorn <code>127.0.0.1:8048</code>, demo at https://demo-fitz.dakidarts.com, docs at https://fitz.dakidarts.com. See <code>deploy/demo/README.md</code> and <code>docs/DEPLOYMENT.md</code>.</p>
+<p>Gunicorn + Nginx on the Dakidarts VPS: app in the operator's djapps directory, Gunicorn <code>127.0.0.1:8048</code>, demo at https://demo-fitz.dakidarts.com, docs at https://fitz.dakidarts.com. See <code>deploy/demo/README.md</code> and <code>docs/DEPLOYMENT.md</code>.</p>
 <h2 id="tests">Tests</h2>
 <pre><code class="language-bash">python manage.py test apps</code></pre>
 <h2 id="project-layout">Project layout</h2>
