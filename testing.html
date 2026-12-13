@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing - FITZ Documentation</title>
+<meta name="description" content="How to run the suite and what it covers.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/testing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Testing">
+<meta property="og:description" content="How to run the suite and what it covers.">
+<meta property="og:url" content="https://fitz.dakidarts.com/testing.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html" class="active">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Ship</span></div>
+      <h1>Testing</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#run">Run</a><a class="" href="#what-is-covered-today">What is covered today</a><a class="" href="#required-before-a-commit">Required before a commit</a><a class="" href="#manual-smoke-urls">Manual smoke URLs</a><a class="" href="#browser-ux-pass-latest">Browser UX pass (latest)</a></nav>
+
+<h2 id="run">Run</h2>
+<pre><code class="language-bash">.venv/bin/python manage.py test apps
+# or
+.venv/bin/pytest</code></pre>
+<p>Tests live next to their apps (<code>apps/&lt;app&gt;/tests/</code>). The suite seeds a compact FITZ site with <code>seed_fitz --skip-media</code>, so it exercises the real block renderer, the CMS draft/publish service, the Studio API, checkout, signed webhooks, demo mode and license enforcement.</p>
+<h2 id="what-is-covered-today">What is covered today</h2>
+<ul>
+<li>Public home, about, contact, all four archives and all four detail pages.</li>
+<li>Designed 404.</li>
+<li>Dynamic branding (rename the site and the rendered shell follows).</li>
+<li>Contact form → inbox message → staff notification → email.</li>
+<li>Honeypot rejection.</li>
+<li>CMS draft privacy, signed preview, publish, revision creation and discard.</li>
+<li>Optimistic-concurrency conflict (<code>409</code>) and unknown block rejection (<code>422</code>).</li>
+<li>Studio staff-only access.</li>
+<li>Dashboard surface smoke tests (overview, every list, settings tabs, content edit).</li>
+<li>Settings save.</li>
+<li>Newsletter double opt-in → confirm → unsubscribe.</li>
+<li>Manual checkout → staff fulfilment → license → download.</li>
+<li>Stripe webhook signature check, fulfilment and idempotency; invalid signature rejected.</li>
+<li>Demo read-only guard (HTML and JSON).</li>
+<li>License lock blocks writes, then allows them after activation.</li>
+<li>Service inquiry → workspace lead; campaign send → per-subscriber sends.</li>
+<li>Studio media upload, encrypted payment secret retention, banner click</li>
+<p>telemetry, review moderation, menu CRUD.</p>
+<li>Public search, moderated product reviews and comments, Studio presets,</li>
+<p>backup archive creation.</p>
+<li>Role gates (editor/staff/owner), nested menus, feature flags, social links.</li>
+<li>Subscriber CSV import/export, subscriber detail, segments, welcome emails,</li>
+<p>campaign test sends/duplication and notification email digests.</p>
+<li>Proposal creation → send → public acceptance, deliverable uploads.</li>
+<li>Scheduled runner publishing pages/content, sending campaigns and advancing</li>
+<p>banners.</p>
+<li>Media usage tracking, invoice rendering, orders CSV export.</li>
+<li>Mailgun/Postmark delivery webhooks, payment provider connection tests,</li>
+<p>webhook replay, 2FA management and admin navigation role filtering.</p>
+<li>Collection revision capture, history preview and cleanup; responsive media</li>
+<p><code>srcset</code> widths.</p>
+<li>Search indexing: accent folding, prefix intersection, ranking, translations,</li>
+<p>block text, taxonomy updates, deletion, query logging and the reindex command.</p>
+<li>Paystack checkout/webhook/refund/connection test and Resend/SES sending with</li>
+<p>Resend and SNS delivery webhooks.</p>
+<li>Pagination of public search, archives, console lists, ticket threads, comments</li>
+<p>and the account orders/downloads/licenses pages.</p>
+<li>Checkout coupon validation and single redemption; proposal invoicing; page</li>
+<p>rename redirects; series navigation; taxonomy merge; media duplicates; account support, notification, export and deletion flows; newsletter preferences; SNS signature verification and Resend webhooks; readiness probe sampling; banner caps/variants; license activation seats; notification archive filters; search facets and popular searches; the Studio route move, dynamic social/payment options and the buyer documentation site.</p>
+<li>Bulk publish/draft, subscriber import/export/detail, welcome emails, multi-file</li>
+<p>media upload and segment/list editors.</p>
+</ul>
+<p>Current count: 170 tests in the source edition; the Codester archive keeps 169 (the licensing lock test is pruned with the licensing app).</p>
+<h2 id="required-before-a-commit">Required before a commit</h2>
+<pre><code class="language-bash">.venv/bin/python manage.py check
+.venv/bin/python manage.py makemigrations --check --dry-run
+.venv/bin/python manage.py test apps</code></pre>
+<p>For UI work also check light and dark mode, keyboard focus and both desktop and mobile widths in the browser. For i18n work re-run <code>compilemessages</code> and spot Arabic RTL.</p>
+<h2 id="manual-smoke-urls">Manual smoke URLs</h2>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>URL</th></tr></thead><tbody><tr><td>Public home</td><td><code>/</code></td></tr><tr><td>Archive</td><td><code>/projects/</code>, <code>/blog/</code>, <code>/products/</code>, <code>/services/</code></td></tr><tr><td>Detail</td><td><code>/projects/meridian/</code></td></tr><tr><td>Studio</td><td><code>/space/editor/&lt;page_uuid&gt;/</code></td></tr><tr><td>Dashboard</td><td><code>/space/</code></td></tr><tr><td>Editor list</td><td><code>/space/pages/</code></td></tr><tr><td>License</td><td><code>/space/license/</code></td></tr><tr><td>Health</td><td><code>/health/ready/</code></td></tr></tbody></table></div>
+<h2 id="browser-ux-pass-latest">Browser UX pass (latest)</h2>
+<p>A logged-in Chromium pass over <strong>79 dashboard routes</strong> (all navigation entries, every settings tab, one detail page per collection, Studio, and the create forms) checked:</p>
+<ul>
+<li>no console errors,</li>
+<li>light and dark themes actually change the body and card colours,</li>
+<li>no horizontal overflow at desktop width,</li>
+<li>a <code>&lt;main&gt;</code> landmark on every route,</li>
+<li>a designed <code>.dash-empty</code> state when a list is searched with no matches.</li>
+</ul>
+<p>Result: <strong>0 failures</strong>. A 390 px iframe pass over the dashboard, a list, settings, media, order detail, ticket detail, Studio and the account area found <strong>no horizontal overflow</strong>; the dashboard sidebar and Studio rail stay off-canvas and the Studio topbar does not overflow.</p>
+<p>A follow-up pass over the search and provider surfaces (<code>/search/</code>, <code>/space/search/</code>, payments settings and the email-provider detail) checked console errors, light/dark tokens and 390 px overflow. It found long webhook URLs overflowing their card at phone width; <code>.dash-mono</code> now wraps anywhere and both pages measure <code>scrollWidth == clientWidth</code> again.</p>
+      <nav class="docs-pager"><a class="prev" href="distribution.html"><span>Previous</span>Distribution</a><a class="next" href="architecture.html"><span>Next</span>Architecture</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

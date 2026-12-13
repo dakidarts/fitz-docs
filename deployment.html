@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment - FITZ Documentation</title>
+<meta name="description" content="Production setup, probes, media and backups.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/deployment.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Deployment">
+<meta property="og:description" content="Production setup, probes, media and backups.">
+<meta property="og:url" content="https://fitz.dakidarts.com/deployment.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html" class="is-active">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html" class="active">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Ship</span></div>
+      <h1>Deployment</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#requirements">Requirements</a><a class="" href="#environment">Environment</a><a class="" href="#release">Release</a><a class="" href="#health-probes">Health probes</a><a class="" href="#static-and-media">Static and media</a><a class="" href="#demo-vps-public-preview">Demo VPS (public preview)</a><a class="" href="#documentation-site">Documentation site</a><a class="" href="#scheduled-work">Scheduled work</a><a class="" href="#backups">Backups</a></nav>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Python 3.11 - 3.14, a virtualenv, PostgreSQL (production) or SQLite</li>
+<li>Gunicorn behind Nginx (or another reverse proxy)</li>
+<li>Optional: S3 bucket + CloudFront for public media</li>
+<li>Optional: Redis (the default cache is in-memory)</li>
+</ul>
+<h2 id="environment">Environment</h2>
+<p>Copy <code>.env.example</code> to <code>.env</code> and set at least:</p>
+<pre><code class="language-env">DJANGO_DEBUG=0
+DJANGO_SECRET_KEY=&lt;long random value&gt;
+DJANGO_ALLOWED_HOSTS=your-domain.com,127.0.0.1
+DJANGO_CSRF_TRUSTED_ORIGINS=https://your-domain.com
+POSTGRES_DB=fitz
+POSTGRES_USER=fitz
+POSTGRES_PASSWORD=&lt;secret&gt;
+FITZ_ENV=production
+FITZ_EDITION=dakidarts
+LICENSE_ENFORCEMENT=1</code></pre>
+<h2 id="release">Release</h2>
+<pre><code class="language-bash">python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+python manage.py seed_fitz        # first install only
+python manage.py createsuperuser    # optional additional owner
+gunicorn config.wsgi:application --bind 127.0.0.1:8048 --workers 3</code></pre>
+<p><code>deploy/release.sh</code> does pull → install → migrate → collectstatic → restart → health probe. <code>deploy/gunicorn.service</code> and <code>deploy/nginx.conf</code> are starting points; edit the user, paths and domain.</p>
+<h2 id="health-probes">Health probes</h2>
+<ul>
+<li><code>/health/</code> - liveness, returns service + version.</li>
+<li><code>/health/ready/</code> - database and cache readiness, 503 when unhealthy.</li>
+</ul>
+<h2 id="static-and-media">Static and media</h2>
+<ul>
+<li><code>collectstatic</code> writes to <code>staticfiles/</code>; Nginx serves it at <code>/static/</code>.</li>
+<li>Public media is served from <code>media/</code> by Nginx in a simple setup, or from S3 +</li>
+<p>CloudFront when <code>AWS_STORAGE_BUCKET_NAME</code> is set.</p>
+<li>Private product files and service deliverables stay under <code>media/private</code></li>
+<p>and are only served through authenticated Django views.</p>
+</ul>
+<h2 id="demo-vps-public-preview">Demo VPS (public preview)</h2>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Host</td><td>operator VPS</td></tr><tr><td>App path</td><td><code>/srv/fitz</code></td></tr><tr><td>Gunicorn</td><td><code>127.0.0.1:8048</code></td></tr><tr><td>systemd service</td><td><code>fitz-demo</code></td></tr><tr><td>Public URL</td><td><code>https://demo-fitz.dakidarts.com</code></td></tr><tr><td>Docs URL</td><td><code>https://fitz.dakidarts.com</code></td></tr></tbody></table></div>
+<p><code>deploy/demo/prepare.sh</code> renders the systemd unit, Nginx config and <code>.env</code> for the demo. <code>deploy/demo/release.sh</code> runs the generic release with <code>SERVICE_NAME=fitz-demo</code> and <code>HEALTH_PORT=8048</code>. Generated files stay out of git.</p>
+<h2 id="documentation-site">Documentation site</h2>
+<p>The customer manual is generated into <code>documentations/</code> by <code>scripts/build_documentation.py</code>. That directory is its own Git repository and is published to Cloudflare Pages (or equivalent) at <code>https://fitz.dakidarts.com</code>. Never hand-edit generated HTML.</p>
+<h2 id="scheduled-work">Scheduled work</h2>
+<p>Publishing scheduled pages, sending scheduled campaigns and advancing banners is handled by one command:</p>
+<pre><code class="language-bash">python manage.py run_scheduled --dry-run
+python manage.py run_scheduled</code></pre>
+<p>Install the timer from <code>deploy/</code> so it runs every minute:</p>
+<pre><code class="language-bash">sudo cp deploy/fitz-scheduler.service deploy/fitz-scheduler.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now fitz-scheduler.timer</code></pre>
+<h2 id="backups">Backups</h2>
+<p>Back up the database and <code>media/</code> together. Product files, licenses and orders are not reproducible from code. Keep backups off the app server.</p>
+<pre><code class="language-bash">python manage.py create_backup --confirm --keep 7
+python manage.py create_backup --confirm --s3   # BACKUP_S3_BUCKET</code></pre>
+<p><code>--confirm</code> is mandatory. The command makes a consistent SQLite copy (or <code>pg_dump</code>), archives media with it, prunes old local archives and optionally uploads to the private backup bucket. Never point it at the public media/CDN bucket.</p>
+      <nav class="docs-pager"><a class="prev" href="i18n.html"><span>Previous</span>Languages & RTL</a><a class="next" href="licensing.html"><span>Next</span>Licensing</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview - FITZ Documentation</title>
+<meta name="description" content="What FITZ is, what ships, and how the pieces fit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/overview.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Overview">
+<meta property="og:description" content="What FITZ is, what ships, and how the pieces fit.">
+<meta property="og:url" content="https://fitz.dakidarts.com/overview.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html" class="is-active">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html" class="active">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Start here</span></div>
+      <h1>Overview</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#quick-start">Quick start</a><a class="" href="#what-is-inside">What is inside</a><a class="" href="#editions-distributions">Editions &amp; distributions</a><a class="" href="#deployment">Deployment</a><a class="" href="#tests">Tests</a><a class="" href="#project-layout">Project layout</a><a class="" href="#licence">Licence</a></nav>
+
+<p>FITZ is a complete, rebrandable Django platform for a multi-club gym business: a public website (programs, schedule, coaches, clubs, pricing, shop, journal, projects), a Shopify-style Content Studio, a <code>/space/</code> staff console (dashboard framework in the Dakidarts shared style), commerce with paid memberships, email studio + campaigns, support, media library (S3/CloudFront ready), first-party analytics and six fully wired languages (en, fr, es, de, pt, ar-RTL) with hand-written catalogues.</p>
+<p>Nothing buyer-facing is hardcoded: brand name, logo, favicon, contacts, socials, menus, colours, fonts and legal copy live in <strong>Space → Settings</strong> (database-driven SiteSettings / ThemeSettings) and re-theme the public site, console, auth pages and emails instantly.</p>
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # optional; defaults work for development
+python manage.py migrate
+python manage.py seed_fitz      # demo content, pages, clubs, owner account
+python manage.py runserver 127.0.0.1:8000
+python scripts/build_i18n.py    # regenerate the public-site language bundle</code></pre>
+<p>Open &lt;http://127.0.0.1:8000/&gt; for the site and &lt;http://127.0.0.1:8000/space/&gt; for the console. Seed credentials (change before production):</p>
+<div class="table-wrap"><table><thead><tr><th>Account</th><th>Email</th><th>Password</th><th>Access</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@fitz.example.com</code></td><td><code>fitz-owner</code></td><td>full console + Studio</td></tr><tr><td>Editor</td><td><code>editor@fitz.example.com</code></td><td><code>fitz-editor</code></td><td>dashboard + Studio</td></tr><tr><td>Member</td><td><code>client@example.com</code></td><td><code>fitz-client</code></td><td>customer account</td></tr></tbody></table></div>
+<h2 id="what-is-inside">What is inside</h2>
+<ul>
+<li><strong>Content Studio</strong> — a Shopify-style editor: section library + layers on</li>
+<p>the left, live desktop/tablet/mobile preview in the centre, schema-driven inspector on the right, top-bar device/publish controls. Drafts, revisions, page locks, presets and autosave. 63 registered Fitz sections; every public page is composed from them.</p>
+<li><strong>Fitness operations</strong> — programs, coaches, clubs, weekly class sessions</li>
+<p>with capacity telemetry, membership plans, bookings (trial/class/PT/join/ tour), FAQs and careers, all wired to notifications and email.</p>
+<li><strong>Commerce</strong> — shop products, coupons, orders, Stripe / PayPal /</li>
+<p>Flutterwave / Paystack (signature-verified, idempotent webhooks, replay), refunds, invoices, downloads and product licenses. Membership plans buy through the same pipeline and activate subscribers on fulfilment.</p>
+<li><strong>Email studio</strong> — double opt-in subscribers, lists, segments, templates,</li>
+<p>campaigns with scheduling and open/click telemetry, SMTP + SendGrid / Mailgun / Postmark / Resend / SES providers and suppressions.</p>
+<li><strong>Operations</strong> — media library (folders, variants, duplicate detection,</li>
+<p>usage tracking, S3 + CloudFront settings), banners with scheduling and telemetry, notifications, support inbox + tickets, menus, taxonomy, redirects, audit log, health checks and first-party analytics.</p>
+<li><strong>Auth</strong> — email accounts with allauth (Google, GitHub, LinkedIn, Apple),</li>
+<p>MFA/passkeys, role-gated console (owner/admin/staff/editor/customer).</p>
+<li><strong>Six languages</strong> — English, French, Spanish, German, Portuguese and</li>
+<p>Arabic (RTL). UI catalogues and the public-site bundle are hand-written; never machine-translated. See <code>docs/I18N.md</code>.</p>
+</ul>
+<h2 id="editions-distributions">Editions &amp; distributions</h2>
+<div class="table-wrap"><table><thead><tr><th>Edition</th><th>Licence behaviour</th><th>Purpose</th></tr></thead><tbody><tr><td><code>dakidarts</code></td><td>LicenseHub enforced — compiled in, no <code>.env</code>/console bypass</td><td>Sold on dakidarts.com</td></tr><tr><td><code>codester</code></td><td>No Dakidarts client; Codester marketplace licence applies</td><td>Sold on Codester</td></tr><tr><td><code>demo</code></td><td>Read-only environment (<code>FITZ_ENV=demo</code>)</td><td>Public preview at demo-fitz.dakidarts.com</td></tr></tbody></table></div>
+<pre><code class="language-bash">python scripts/build_distribution.py --edition all --version 1.0.0
+# -&gt; dist/fitz-dakidarts-1.0.0.zip / fitz-codester-1.0.0.zip / fitz-demo-1.0.0.zip</code></pre>
+<p>The Dakidarts archive stamps <code>config/edition.py</code> with <code>LOCKED = True</code>; settings honour the marker over every environment override. Full manual: <code>docs/</code> (internal) generated to the public site in <code>documentations/</code> (https://fitz.dakidarts.com).</p>
+<h2 id="deployment">Deployment</h2>
+<p>Gunicorn + Nginx on the Dakidarts VPS: app at <code>/srv/fitz</code>, Gunicorn <code>127.0.0.1:8048</code>, demo at https://demo-fitz.dakidarts.com, docs at https://fitz.dakidarts.com. See <code>deploy/demo/README.md</code> and <code>docs/DEPLOYMENT.md</code>.</p>
+<h2 id="tests">Tests</h2>
+<pre><code class="language-bash">python manage.py test apps</code></pre>
+<h2 id="project-layout">Project layout</h2>
+<pre><code class="language-">config/            settings, URLs, WSGI/ASGI, locked edition marker
+apps/core/         settings/theme/menus/audit/health, seed + backup commands
+apps/accounts/     custom user, auth telemetry, customer account
+apps/cms/          pages, 63-section registry, renderer, Content Studio
+apps/content/      programs, posts, products, projects, testimonials
+apps/fitness/      coaches, clubs, sessions, plans, bookings, jobs, FAQs
+apps/commerce/     orders, payments, providers, webhooks, downloads
+apps/services/     client-work inquiries, engagements, proposals
+apps/newsletter/   subscribers, campaigns, templates, providers
+apps/media_library/ media assets, folders, variants, usage
+apps/taxonomy/ search/ notifications/ banners/ support/ analytics/
+apps/licensing/    LicenseHub client (Dakidarts edition only)
+apps/dashboard/    /space/ console: navigation, resources, forms, views
+templates/         public (Fitz design), dashboard, account, emails
+static/site/       Fitz public CSS/JS (built from assets/ + build_i18n.py)
+blocks/ widgets/   original HTML-template fragments (visual source)
+build.py           original static generator (data source for seed_fitz)
+docs/              Markdown manual sources -&gt; documentations/ (own repo)
+deploy/            systemd/Nginx/release kits + demo kit (port 8048)
+scripts/           build_distribution, build_documentation, capture shots</code></pre>
+<h2 id="licence">Licence</h2>
+<p>Commercial template. The buyer's licence is defined by the edition purchased (Dakidarts® or Codester). Third-party dependencies keep their own licences.</p>
+      <nav class="docs-pager"><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

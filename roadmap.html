@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap - FITZ Documentation</title>
+<meta name="description" content="Shipped systems and the next slices.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/roadmap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Roadmap">
+<meta property="og:description" content="Shipped systems and the next slices.">
+<meta property="og:url" content="https://fitz.dakidarts.com/roadmap.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html" class="active">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Reference</span></div>
+      <h1>Roadmap</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#shipped-in-this-build">Shipped in this build</a><a class="" href="#next-slices">Next slices</a><a class="" href="#deliberate-non-goals">Deliberate non-goals</a></nav>
+
+<p>The platform is functional end-to-end for the core systems. This file tracks what is deliberately next, so no agent mistakes a gap for a finished feature.</p>
+<h2 id="shipped-in-this-build">Shipped in this build</h2>
+<ul>
+<li>Dynamic branding, theme tokens, six-language shell, RTL, translated navigation.</li>
+<li>Full CMS with block registry, three-pane Studio, rendered section library, true device previews, draft/publish, revisions, locks, autosave, media picker, page settings, reusable section presets.</li>
+<li>Projects, posts, products and services with archives, details and dashboard CRUD.</li>
+<li>Product checkout, manual payments, Stripe/PayPal/Flutterwave v4 clients, signed webhooks, downloads, product licenses, order workspace.</li>
+<li>Service inquiry → engagement workspace with milestones, time and notes.</li>
+<li>Newsletter double opt-in, provider dispatch, campaign editor/send, email templates, provider settings.</li>
+<li>Banners with scheduling/telemetry; notifications; contact inbox; tickets; canned responses; menus; taxonomy manager; users; audit; health; first-party analytics; public search; RSS.</li>
+<li>Moderated product reviews and blog comments with console moderation.</li>
+<li>Auth (email/password), provider settings for Google/GitHub/LinkedIn/Apple, styled account area.</li>
+<li>Dashboard framework re-skinned with FITZ colours; light/dark; paginated lists with thumbnails/icons; coupons, comments and taxonomy CRUD.</li>
+<li>Dakidarts® LicenseHub client and lock; Codester/demo edition plumbing; demo read-only guard.</li>
+<li>Public/private media split: public uploads through the CDN storage, purchased files never web-served.</li>
+<li>Local/S3 backup command and deployment/distribution tooling.</li>
+<li>Two-factor authentication via allauth.mfa (TOTP + recovery codes) with a styled management page.</li>
+<li>Role-gated console (owner/admin/staff/editor), nested menus, feature flags,</li>
+<p>social-link and feature settings, structured JSON token editors.</p>
+<li>Subscriber lists, segments, CSV import/export, subscriber detail, welcome</li>
+<p>emails, campaign test sends/duplication and notification email digests.</p>
+<li>Client-facing proposals with acceptance, deliverable uploads, scheduled</li>
+<p>publishing/content/campaigns/banners, provider refund execution, printable invoices, order receipts and CSV exports.</p>
+<li>Media usage tracking surfaced in the media library, webhook event browser</li>
+<p>and a designed 403 surface.</p>
+<li>Provider email webhooks (Mailgun/SendGrid/Postmark) feeding bounces,</li>
+<p>complaints, opens and clicks into sends, subscribers and suppressions.</p>
+<li>Webhook replay, payment-provider connection tests and 2FA/passkeys.</li>
+<li>Revision history for collection items with preview/restore and cleanup, and</li>
+<p>responsive <code>srcset</code> for public media.</p>
+<li>A database-agnostic inverted search index with weighted fields, translation</li>
+<p>tokens, prefix intersection, block text, signals and <code>reindex_search</code>.</p>
+<li>Paystack checkout, return confirmation, signed webhook, refunds and connection test.</li>
+<li>Resend and Amazon SES email sending with Resend/SNS delivery webhooks.</li>
+<li>Consistent pagination across search, archives, console lists, ticket threads,</li>
+<p>comments and account library pages.</p>
+<li>Checkout coupons with product/currency/minimum validation and single redemption;</li>
+<p>proposal-to-invoice conversion with engagement profitability.</p>
+<li>Customer support portal, notification preferences, data export and account</li>
+<p>deletion in the account area; newsletter preference center.</p>
+<li>Taxonomy merge, media duplicate detection/cleanup and unused-asset filter.</li>
+<li>Unified search telemetry in analytics, series navigation and automatic 301s</li>
+<p>when a CMS page path changes.</p>
+<li>Readiness probe history in the console health page.</li>
+<li>Banner frequency caps, weighted A/B variants with per-variant CTR, and a</li>
+<p>variant performance panel.</p>
+<li>Customer license management: activation seats per site, deactivation,</li>
+<p>expiry handling and a private account page.</p>
+<li>Notification archive state, console filters/bulk archive and a filtered</li>
+<p>account inbox.</p>
+<li>Search facets by content type, type filtering and popular searches.</li>
+<li>Studio served from <code>/space/editor/</code> with permanent redirects from the old URLs.</li>
+<li>Social sign-in buttons and checkout payment options that only appear when</li>
+<p>the provider is actually configured.</p>
+<li>A buyer-facing documentation site with a marketing homepage, a features tour,</li>
+<p>captured screenshots with a lightbox, search and a plain-language quickstart.</p>
+<li>170 tests covering the main workflows.</li>
+</ul>
+<h2 id="next-slices">Next slices</h2>
+<ol>
+<li><strong>Live deployment</strong> - the demo and docs kits are ready in the repo; publishing them to the VPS/Cloudflare is an operator step.</li>
+</ol>
+<h2 id="deliberate-non-goals">Deliberate non-goals</h2>
+<ul>
+<li>No JavaScript framework, no build step, no npm dependency.</li>
+<li>No Django admin UI. The staff console is the product.</li>
+<li>No machine translation.</li>
+<li>No dot motifs in the UI.</li>
+</ul>
+      <nav class="docs-pager"><a class="prev" href="architecture.html"><span>Previous</span>Architecture</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

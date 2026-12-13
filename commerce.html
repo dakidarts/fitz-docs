@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commerce &amp; payments - FITZ Documentation</title>
+<meta name="description" content="Products, checkout, providers, webhooks, downloads and refunds.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/commerce.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Commerce &amp; payments">
+<meta property="og:description" content="Products, checkout, providers, webhooks, downloads and refunds.">
+<meta property="og:url" content="https://fitz.dakidarts.com/commerce.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html" class="active">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
+      <h1>Commerce &amp; payments</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#catalogue">Catalogue</a><a class="" href="#checkout">Checkout</a><a class="" href="#providers">Providers</a><a class="" href="#fulfilment">Fulfilment</a><a class="" href="#webhooks">Webhooks</a><a class="" href="#invoices-and-receipts">Invoices and receipts</a><a class="" href="#refunds-coupons-and-reviews">Refunds, coupons and reviews</a><a class="" href="#license-activations">License activations</a><a class="" href="#provider-settings">Provider settings</a></nav>
+
+<h2 id="catalogue">Catalogue</h2>
+<p><code>content.Product</code> is the sellable object: price, compare-at price, currency, SKU, format label, private file, file version, license options, download limit, stock status, sales count and cached rating. Products are published through the shared content base (status, SEO, translations, media, categories, tags).</p>
+<h2 id="checkout">Checkout</h2>
+<p><code>POST /checkout/&lt;product_uuid&gt;/</code> (<code>apps.commerce.views.checkout_product</code>):</p>
+<ol>
+<li>Validates the buyer email (signed-in user email or posted address).</li>
+<li>Creates an <code>Order</code> and one <code>OrderItem</code> at the current price.</li>
+<li>Applies a valid coupon if one was posted.</li>
+<li>Picks the posted provider, the provider marked default, or <code>manual</code>.</li>
+<li>Creates a <code>Payment</code> and asks <code>apps.commerce.providers.create_checkout</code>.</li>
+</ol>
+<p>If the provider returns a redirect URL the buyer is sent there. Otherwise the order confirmation page shows the manual instructions.</p>
+<h2 id="providers">Providers</h2>
+<div class="table-wrap"><table><thead><tr><th>Provider</th><th>Checkout creation</th><th>Return confirmation</th><th>Webhook</th></tr></thead><tbody><tr><td>Stripe</td><td>Checkout Session (<code>/v1/checkout/sessions</code>)</td><td>session retrieve, <code>payment_status=paid</code></td><td><code>checkout.session.completed</code>, <code>payment_intent.succeeded</code></td></tr><tr><td>PayPal</td><td>OAuth token + <code>/v2/checkout/orders</code></td><td>order capture on return</td><td><code>PAYMENT.CAPTURE.COMPLETED</code>, <code>CHECKOUT.ORDER.APPROVED</code></td></tr><tr><td>Flutterwave v4</td><td>OAuth token (<code>idp.flutterwave.com</code>) + <code>/orchestration/direct-charges</code></td><td>charge retrieve</td><td>HMAC signature or <code>verif-hash</code>, charge is re-verified before fulfilment</td></tr><tr><td>Paystack</td><td><code>/transaction/initialize</code></td><td><code>/transaction/verify/&lt;reference&gt;</code></td><td>HMAC-SHA512 of the raw body with the secret key, transaction is re-verified before fulfilment</td></tr></tbody></table></div>
+<p>Flutterwave v4 uses OAuth 2.0 client credentials and the orchestrator endpoint. The orchestrator payment method is a field on the provider settings (default <code>opay</code>, which returns a redirect; <code>bank_transfer</code> and <code>mobile_money</code> are also valid for many accounts). Card payments in v4 require client-side encryption of card fields; the template ships the redirect-friendly orchestrator path and the verification/webhook plumbing for it.</p>
+<h2 id="fulfilment">Fulfilment</h2>
+<p><code>Order.mark_paid()</code> sets the paid timestamp and calls <code>fulfil()</code>, which:</p>
+<ul>
+<li>issues a <code>DigitalDownload</code> per downloadable item,</li>
+<li>issues a <code>ProductLicense</code> per product,</li>
+<li>increments product sales counters,</li>
+<li>marks the order fulfilled.</li>
+</ul>
+<p>Downloads are tokenised (<code>/downloads/&lt;uuid&gt;/</code>), counted, limited and served through an authenticated view. Product files are never public.</p>
+<h2 id="webhooks">Webhooks</h2>
+<p><code>/api/commerce/webhooks/&lt;provider&gt;/</code>:</p>
+<ul>
+<li>verify the signature <strong>before</strong> parsing or trusting anything,</li>
+<li>store the raw event in <code>WebhookEvent</code> with a unique <code>(provider, event_id)</code>,</li>
+<li>return early for duplicates,</li>
+<li>process in a small transaction, record errors, return <code>500</code> so the provider</li>
+<p>retries when processing fails,</p>
+<li>never fulfil an order from client-side return parameters alone.</li>
+</ul>
+<h2 id="invoices-and-receipts">Invoices and receipts</h2>
+<ul>
+<li><code>Order.fulfil()</code> emails a branded receipt (<code>emails/order_receipt.html</code>) with</li>
+<p>download links and the invoice URL.</p>
+<li><code>/checkout/invoice/&lt;order_uuid&gt;/</code> is a printable invoice/receipt; the order</li>
+<p>UUID is the access token and staff have the same link from the order page.</p>
+<li>Orders can be exported as CSV from the console.</li>
+</ul>
+<h2 id="refunds-coupons-and-reviews">Refunds, coupons and reviews</h2>
+<p><code>Refund</code> records the request, amount, reason and provider reference. Staff can execute it against Stripe, PayPal, Flutterwave v4 or Paystack from the order workspace: the provider call happens server-side, the refund stores its provider id, and the payment/order move to <code>refunded</code> once the provider reports completion. Manual payments stay <code>approved</code> until a human marks them processed.</p>
+<p><code>Coupon</code> supports percent/fixed discounts, windows, usage limits, minimum subtotal and product restrictions, and is managed from the console. Checkout validates the product, currency, window, remaining uses and minimum subtotal, keeps the coupon on the order and counts a redemption exactly once when the order is first marked paid. The discount persists with the order and appears on the checkout pages and invoice. <code>ProductReview</code> is moderated in the console and refreshes the product's cached rating when approved.</p>
+<h2 id="license-activations">License activations</h2>
+<p>A <code>ProductLicense</code> has a seat limit. Customers activate a site from <code>/account/licenses/&lt;uuid&gt;/</code>: each activation records the domain, label, IP and user agent in <code>LicenseActivation</code>, and seats are reserved with a conditional database update so two tabs cannot over-activate. Deactivating frees the seat. Expired licenses refuse activation and are moved to the <code>expired</code> status when the page is opened.</p>
+<p><code>WebhookEvent</code> rows are never deleted by the app and are browsable under Space → Webhooks with the full provider payload, signature state and error. An unprocessed, signature-valid event can be replayed from its detail page. The payments settings tab also offers a live connection test per provider.</p>
+<h2 id="provider-settings">Provider settings</h2>
+<p><code>PaymentProviderConfig</code> stores mode, public key, encrypted secret key, encrypted webhook secret, merchant id, enabled/default flags and instructions. Secrets are write-only in the dashboard and encrypted at rest with a key derived from <code>SECRET_KEY</code>.</p>
+      <nav class="docs-pager"><a class="prev" href="dashboard.html"><span>Previous</span>Dashboard & design system</a><a class="next" href="services.html"><span>Next</span>Fitness & services workspace</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

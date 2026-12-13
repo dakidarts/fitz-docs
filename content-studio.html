@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Studio - FITZ Documentation</title>
+<meta name="description" content="The block registry, draft/publish pipeline and three-pane editor.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/content-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Content Studio">
+<meta property="og:description" content="The block registry, draft/publish pipeline and three-pane editor.">
+<meta property="og:url" content="https://fitz.dakidarts.com/content-studio.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html" class="active">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
+      <h1>Content Studio</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#data-model">Data model</a><a class="" href="#block-registry">Block registry</a><a class="" href="#rendering">Rendering</a><a class="" href="#draft-publish-flow">Draft / publish flow</a><a class="" href="#studio-ui">Studio UI</a><a class="" href="#collection-revisions">Collection revisions</a><a class="" href="#page-renames-keep-their-links">Page renames keep their links</a><a class="" href="#starter-pages">Starter pages</a></nav>
+
+<p>Every public section is a block. The Studio is the visual editor for pages.</p>
+<h2 id="data-model">Data model</h2>
+<ul>
+<li><code>Page</code> - title, <code>path</code> (root-relative, unique), <code>kind</code> (<code>page</code>, <code>home</code>,</li>
+<p><code>archive</code>, <code>detail</code>, <code>contact</code>, <code>legal</code>, <code>utility</code>), <code>collection</code>, <code>layout</code>, <code>canvas_mode</code>, SEO fields, status, translations, draft fields.</p>
+<li><code>PageBlock</code> - <code>page</code>, <code>block_type</code>, <code>region</code> (<code>left</code>, <code>canvas</code>, <code>footer</code>),</li>
+<p><code>position</code>, <code>data</code> JSON, <code>translations</code>, <code>is_visible</code>, <code>css_class</code>, <code>anchor</code>.</p>
+<li><code>PageRevision</code> - immutable snapshot of page + blocks, with editor and note.</li>
+<li><code>PageLock</code> - one live editor lock per page (20 minute lease).</li>
+<li><code>SectionPreset</code> - a reusable saved block configuration.</li>
+</ul>
+<h2 id="block-registry">Block registry</h2>
+<p><code>apps/cms/blocks/registry.py</code> defines the schema primitives:</p>
+<pre><code class="language-python">Field(key, label, type, default, help, choices, required, group, item_fields, options)
+BlockDefinition(slug, name, category, icon, description, fields, regions, detail)</code></pre>
+<p>Supported field types: <code>text</code>, <code>textarea</code>, <code>html</code>, <code>image</code>, <code>url</code>, <code>email</code>, <code>number</code>, <code>decimal</code>, <code>boolean</code>, <code>select</code>, <code>color</code>, <code>list</code>, <code>date</code>, <code>reference</code>. A <code>list</code> field carries <code>item_fields</code> for the repeater.</p>
+<p><code>apps/cms/blocks/library.py</code> registers every block. Adding a section:</p>
+<ol>
+<li>Register a <code>BlockDefinition</code> with fields and allowed regions.</li>
+<li>Add <code>templates/cms/blocks/&lt;slug&gt;.html</code> using <code>data.*</code> and <code>object</code> when the</li>
+<p>block is a detail binding.</p>
+<li>Seed it into a page (or add it in the Studio) and render it in a test.</li>
+</ol>
+<p>The registry is serialised to JSON for the Studio inspector; the same schema drives the right-rail form.</p>
+<h2 id="rendering">Rendering</h2>
+<p><code>apps/cms/renderer.py</code>:</p>
+<ul>
+<li>merges schema defaults into the saved data,</li>
+<li>resolves image ids to <code>MediaAsset</code> objects (single fields and repeater rows),</li>
+<li>enriches context blocks: list cards, slideshow slides, filter chips,</li>
+<p>related items, reviews, gallery images, meta pairs, service packages,</p>
+<li>renders the block template with <code>request</code>, <code>page</code>, <code>object</code>, <code>collection</code>,</li>
+<p><code>page_obj</code> and <code>items</code>.</p>
+</ul>
+<p><code>{% render_region page 'left' %}</code> renders every visible block in a region. <code>DocumentPage</code> in <code>apps/cms/services.py</code> is a read-only stand-in used to preview an unpublished draft without touching the database.</p>
+<h2 id="draft-publish-flow">Draft / publish flow</h2>
+<ol>
+<li><code>GET /api/cms/pages/&lt;uuid&gt;/</code> returns <code>document</code>, <code>version</code>, <code>has_draft</code>.</li>
+<li>Autosave posts <code>{version, document}</code> to <code>.../draft/</code>. A stale version gets</li>
+<p><code>409</code> with the current version.</p>
+<li><code>POST .../publish/</code> validates, applies page fields, syncs blocks, clears the</li>
+<p>draft and writes a revision.</p>
+<li><code>POST .../discard/</code> drops the draft.</li>
+<li><code>GET .../revisions/</code> lists history; <code>POST .../revisions/&lt;uuid&gt;/restore/</code></li>
+<p>stages a revision back into the draft (never straight to live).</p>
+</ol>
+<p>Validation rejects unknown block types, bad regions, duplicate ids, more than 300 sections and documents over 2.5 MB.</p>
+<h2 id="studio-ui">Studio UI</h2>
+<p><code>templates/dashboard/studio/editor.html</code> + <code>static/dashboard/js/studio-editor.js</code> + <code>static/dashboard/css/studio.css</code>.</p>
+<ul>
+<li>left rail: the page's sections (drag reorder, move, duplicate, delete,</li>
+<p>visibility) plus a searchable library; <strong>Add section</strong> opens a modal with a rendered preview of every block,</p>
+<li>reusable section presets: bookmark the current block and it appears under</li>
+<p>"Saved sections" in the add modal,</p>
+<li>centre: iframe preview at a true 1440/768/390 CSS viewport, scaled to the</li>
+<p>canvas so desktop media queries stay honest; clicking a block in the iframe selects it,</p>
+<li>right rail: schema-driven fields, repeaters, rich text, media picker,</li>
+<p>region selector, anchor/CSS class, duplicate/delete,</p>
+<li>topbar: undo/redo, save state, theme, history drawer, page settings drawer,</li>
+<p>publish,</p>
+<li>autosave every 2.2 s of idle time, preview refresh after save.</li>
+</ul>
+<p>The page lock API prevents two editors from overwriting each other. The lock is released on unload and expires after 20 minutes.</p>
+<h2 id="collection-revisions">Collection revisions</h2>
+<p>Content items (projects, posts, products, services) keep their own revision history. Every console save stores a snapshot of fields, media and taxonomy in <code>ContentRevision</code>; the edit page lists the last 20, opens an old snapshot in the form for review, and applies it only when you save. The latest 50 are kept and the history is deleted with the item.</p>
+<h2 id="page-renames-keep-their-links">Page renames keep their links</h2>
+<p>When a Page's <code>path</code> changes, <code>Page.save()</code> writes (or repoints) a 301 Redirect from the old public path to the new one. The redirect manager still lists it, so editors can review, disable or delete it. The same page save also refreshes the search index entry for the page.</p>
+<h2 id="starter-pages">Starter pages</h2>
+<p><code>seed_fitz</code> composes the home, about, contact, archive, detail, taxonomy, legal and 404 pages from the original FITZ HTML sections. <code>starter_blocks()</code> in <code>services.py</code> gives new pages a sensible first layout.</p>
+      <nav class="docs-pager"><a class="prev" href="features.html"><span>Previous</span>Features</a><a class="next" href="dashboard.html"><span>Next</span>Dashboard & design system</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

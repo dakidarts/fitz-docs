@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search - FITZ Documentation</title>
+<meta name="description" content="The inverted index, ranking, facets and reindexing.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/search.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Search">
+<meta property="og:description" content="The inverted index, ranking, facets and reindexing.">
+<meta property="og:url" content="https://fitz.dakidarts.com/search.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html" class="active">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
+      <h1>Search</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#index-tables">Index tables</a><a class="" href="#tokenizer-and-weights">Tokenizer and weights</a><a class="" href="#query-path">Query path</a><a class="" href="#facets-and-popular-searches">Facets and popular searches</a><a class="" href="#pagination">Pagination</a><a class="" href="#keeping-the-index-fresh">Keeping the index fresh</a><a class="" href="#commands">Commands</a><a class="" href="#scale-notes">Scale notes</a></nav>
+
+<p>FITZ search is a database-agnostic inverted index, not a set of <code>icontains</code> scans. It lives in <code>apps/search/</code> and works the same on SQLite in development and PostgreSQL in production.</p>
+<h2 id="index-tables">Index tables</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Purpose</th></tr></thead><tbody><tr><td><code>SearchEntry</code></td><td>One row per indexed object: type, public id, title, subtitle, public/dashboard URLs, kind label, image, public flag and metadata. Unique on <code>(object_type, object_id)</code>.</td></tr><tr><td><code>SearchTerm</code></td><td>The inverted index: one row per distinct token of an entry with the highest weight that token earned in any field. Unique on <code>(entry, term)</code>, indexed on <code>(term, entry)</code>.</td></tr><tr><td><code>SearchQueryLog</code></td><td>Telemetry: query, normalized query, source, result count and duration. Pruned after 90 days by <code>run_scheduled</code>.</td></tr></tbody></table></div>
+<p>Indexed object types: <code>project</code>, <code>post</code>, <code>product</code>, <code>service</code> and <code>page</code>.</p>
+<h2 id="tokenizer-and-weights">Tokenizer and weights</h2>
+<p><code>apps.search.services.fold()</code> does NFKD normalization, removes combining marks, drops zero-width characters and Arabic tatweel, and casefolds. So <code>Café</code> matches <code>cafe</code>, <code>Straße</code> matches <code>strasse</code>, and Arabic diacritics are ignored.</p>
+<p>Weights per field:</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Weight</th></tr></thead><tbody><tr><td>Title</td><td>10</td></tr><tr><td>SEO title</td><td>7</td></tr><tr><td>Subtitle</td><td>5</td></tr><tr><td>Excerpt / SEO description</td><td>4</td></tr><tr><td>Category or tag name</td><td>3</td></tr><tr><td>Body, block text, translations</td><td>2</td></tr></tbody></table></div>
+<p>Translations are indexed under the same weights: every string in a model's <code>translations</code> JSON (and every visible block's translations) becomes a term, so a French title is searchable from the French or English UI.</p>
+<h2 id="query-path">Query path</h2>
+<ol>
+<li>Tokenize the query (max 8 distinct tokens).</li>
+<li>For each token, scan the <code>term</code> index with a half-open range</li>
+<p><code>[prefix, prefix+1)</code> - an indexed range scan rather than <code>LIKE '%...%'</code>.</p>
+<li>Intersect the matching entry ids across tokens, longest token first. The</li>
+<p>intersection is chunked in batches of 900 to stay under backend parameter limits.</p>
+<li>Sum term weights per entry with a grouped <code>SUM</code>, keep the best pool, then</li>
+<p>add an exact-token bonus and a title phrase bonus.</p>
+<li>Hydrate entries in rank order and optionally write a <code>SearchQueryLog</code> row.</li>
+</ol>
+<p>Public search filters <code>is_public=True</code>; the dashboard searches the same index without that filter so drafts remain findable. Every public collection result carries its collection URL and every entry carries the dashboard URL.</p>
+<p>The same index powers the <code>?q=</code> filter on public collection archives and on the console resource lists (<code>matching_object_ids()</code> returns every matching public UUID, so the normal paginator still paginates the filtered queryset). Dashboard search asks for per-type counts and links each group to its paginated list.</p>
+<h2 id="facets-and-popular-searches">Facets and popular searches</h2>
+<p>The public search page shows a chip per object type with exact match counts (<code>facet_counts()</code> intersects the whole index before the type filter is applied), supports <code>?type=project</code> filtering, and keeps the type on pagination links. An empty query shows the most frequent successful queries from the last 30 days of <code>SearchQueryLog</code>.</p>
+<h2 id="pagination">Pagination</h2>
+<ul>
+<li>Public search: 12 results per page with a numbered window and Prev/Next.</li>
+<li>Dashboard search: grouped previews (five per type) with a <code>View all (N)</code> link</li>
+<p>to the matching paginated resource list.</p>
+<li>Console lists: 12 per page; media 24; ticket threads 20; comments 10.</li>
+<li>Account orders, downloads, licenses and sessions: 10 per page.</li>
+<li>Public archives: <code>PUBLIC_PAGE_SIZE</code> (8 by default).</li>
+</ul>
+<p><code>search()</code> clamps an out-of-range offset to the last page, so a stale <code>?page=</code> link still shows results instead of an empty list.</p>
+<h2 id="keeping-the-index-fresh">Keeping the index fresh</h2>
+<p>Signals in <code>apps/search/signals.py</code>:</p>
+<ul>
+<li>content <code>post_save</code> / <code>post_delete</code> (index or remove),</li>
+<li><code>Page</code> and <code>PageBlock</code> saves (a block save reindexes its page),</li>
+<li>category/tag assignment through <code>m2m_changed</code>,</li>
+<li>category/tag rename, and deletion (affected objects reindexed).</li>
+</ul>
+<p>Every handler is idempotent, so the index can always be rebuilt.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="language-bash">python manage.py reindex_search                 # rebuild everything
+python manage.py reindex_search --type project  # rebuild one type
+python manage.py search_stats                  # size, latency, top and zero-result queries</code></pre>
+<p>Run <code>reindex_search</code> after imports, a bulk restore or a deploy that changes the indexed fields.</p>
+<h2 id="scale-notes">Scale notes</h2>
+<p>The index is normalized: each term is stored once per entry, and prefix matching is a B-tree range scan, so query cost grows with the number of matching entries rather than the size of the content table. Intersection happens in chunks, scoring is aggregated in SQL, and only the top pool is hydrated. Telemetry is capped by retention. For installs that outgrow a relational index, the service layer is the only integration point to replace with an external search cluster.</p>
+      <nav class="docs-pager"><a class="prev" href="newsletter.html"><span>Previous</span>Newsletter & email</a><a class="next" href="i18n.html"><span>Next</span>Languages & RTL</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

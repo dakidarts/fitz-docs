@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness &amp; services workspace - FITZ Documentation</title>
+<meta name="description" content="Inquiries, engagements, proposals, milestones and delivery.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/services.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Fitness &amp; services workspace">
+<meta property="og:description" content="Inquiries, engagements, proposals, milestones and delivery.">
+<meta property="og:url" content="https://fitz.dakidarts.com/services.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html" class="active">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
+      <h1>Fitness &amp; services workspace</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#fitness-operations-apps-fitness">Fitness operations (<code>apps/fitness</code>)</a><a class="" href="#client-work-workspace-apps-services">Client-work workspace (<code>apps/services</code>)</a><a class="" href="#public-hiring-flow">Public hiring flow</a><a class="" href="#status-pipelines">Status pipelines</a><a class="" href="#proposals-are-client-facing">Proposals are client-facing</a><a class="" href="#deliverables">Deliverables</a><a class="" href="#dashboard">Dashboard</a><a class="" href="#role-access">Role access</a><a class="" href="#testing">Testing</a></nav>
+
+<p>FITZ ships two related workspaces in Space. Both are wired end-to-end (forms, notifications, email, audit):</p>
+<h2 id="fitness-operations-apps-fitness">Fitness operations (<code>apps/fitness</code>)</h2>
+<ul>
+<li><strong>Trainers, Clubs, MembershipPlans</strong> — publishable records with media, SEO fields and translations; public detail pages are CMS detail templates.</li>
+<li><strong>ClassSession</strong> — the weekly timetable. Day, start/end, trainer, club, program, room, capacity and booked count. The public Schedule and Classes tabs render live sessions; a full session shows Full instead of a booking link.</li>
+<li><strong>Booking</strong> — every public trial/class/PT/join/tour request. Creation increments coach/club counters, fills a session seat when applicable, notifies staff in Space and emails the customer a confirmation with a reference. Status pipeline: new → contacted → confirmed → done (or cancelled/no-show), with bulk actions in the list.</li>
+<li><strong>Paid memberships</strong> — pricing cards POST to <code>/checkout/plan/&lt;uuid&gt;/</code>. The order runs through the normal providers (Stripe/PayPal/Flutterwave/Paystack/manual), coupons and tax. On fulfilment the plan subscriber count increments and a confirmed join Booking is opened automatically — no payment code paths diverge.</li>
+<li><strong>FaqItem / JobOpening / JobApplication</strong> — FAQ page, careers page and applications with telemetry counts.</li>
+</ul>
+<h2 id="client-work-workspace-apps-services">Client-work workspace (<code>apps/services</code>)</h2>
+<p>Inquiries from program pages, engagements (statuses, dates, budget, lead), versioned proposals with a public accept/decline page, milestones, deliverables, time entries and notes — suited to corporate wellness packages and longer PT blocks. Accepted proposals convert into commerce orders.</p>
+<h1 id="services-workspace">Services workspace</h1>
+<p>The service pipeline is a small CRM plus delivery workbench.</p>
+<pre><code class="language-">Service (public offer)
+   └─ ServiceInquiry        contact/lead, status pipeline
+        └─ Engagement       won work, budget, client, dates
+             ├─ Proposal    versioned quote (draft/sent/accepted/declined)
+             ├─ Milestone   delivery phases with amounts and due dates
+             │    └─ Deliverable  files/links with delivery state
+             ├─ TimeEntry   billable minutes per user/date
+             └─ EngagementNote   internal or client-visible notes</code></pre>
+<h2 id="public-hiring-flow">Public hiring flow</h2>
+<ol>
+<li>A visitor reads a service detail page.</li>
+<li>The <code>service_inquiry_form</code> block posts to</li>
+<p><code>/inquiry/service/&lt;service_uuid&gt;/</code>.</p>
+<li>The view creates a <code>ServiceInquiry</code>, increments the service inquiry count</li>
+<p>and notifies staff.</p>
+<li>Staff triage the inquiry in <strong>Space → Inquiries</strong>, add notes, assign it,</li>
+<p>then <strong>Convert to engagement</strong>.</p>
+<li>The engagement workspace handles milestones, proposals, time and notes.</li>
+</ol>
+<h2 id="status-pipelines">Status pipelines</h2>
+<ul>
+<li>Inquiry: <code>new → contacted → qualified → proposal → won / lost / archived</code>.</li>
+<li>Engagement: <code>discovery → proposal → active → on hold → completed / cancelled</code>.</li>
+<li>Milestone: <code>todo → in progress → review → done / blocked</code>.</li>
+<li>Deliverable: <code>pending → delivered → approved / revision</code>.</li>
+<li>Proposal: <code>draft → sent → accepted / declined / expired</code>.</li>
+</ul>
+<h2 id="proposals-are-client-facing">Proposals are client-facing</h2>
+<p>A proposal can be created from the engagement workspace as a new version. When it is marked <strong>sent</strong>, the client receives an email with a secret UUID link:</p>
+<ul>
+<li><code>/proposal/&lt;uuid&gt;/</code> shows the scope, amount, validity and rich content.</li>
+<li>The client can <strong>accept</strong> or <strong>decline</strong> once; the response is recorded,</li>
+<p>staff are notified, and acceptance moves the engagement to <code>active</code>.</p>
+<li>Staff can also record a response manually from the workspace.</li>
+<li>An <strong>accepted</strong> proposal can be turned into a commerce order/invoice from</li>
+<p>the workspace; the order keeps the proposal amount and the proposal links to it, so payment, refunds and receipts use the normal order pipeline.</p>
+<li>The workspace shows billable minutes and the effective hourly rate</li>
+<p>(engagement budget / logged hours).</p>
+</ul>
+<h2 id="deliverables">Deliverables</h2>
+<p>Each milestone holds deliverables with either a private uploaded file or an external URL. Uploaded files live under <code>media/private</code> and are only reachable through the authenticated console; the milestone row shows their delivery state and a one-click "mark delivered" action.</p>
+<h2 id="dashboard">Dashboard</h2>
+<ul>
+<li><code>/space/inquiries/</code> paginated list with status filters.</li>
+<li><code>/space/inquiries/&lt;uuid&gt;/</code> brief, notes, assignment, status, conversion.</li>
+<li><code>/space/engagements/&lt;uuid&gt;/</code> progress, milestones, deliverables, proposals,</li>
+<p>time log and notes.</p>
+</ul>
+<h2 id="role-access">Role access</h2>
+<p>Editors can reach services and the Studio. Staff can reach operations. Owners and administrators can also open settings, users and licensing. The shared decorator is <code>apps.accounts.permissions.staff_required</code>.</p>
+<h2 id="testing">Testing</h2>
+<p><code>apps/core/tests/test_console_workflows.py</code> covers proposal creation, sending, client acceptance and deliverable upload. Add a workflow test whenever the model or view contract changes.</p>
+      <nav class="docs-pager"><a class="prev" href="commerce.html"><span>Previous</span>Commerce & payments</a><a class="next" href="newsletter.html"><span>Next</span>Newsletter & email</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>

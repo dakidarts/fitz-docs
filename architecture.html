@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture - FITZ Documentation</title>
+<meta name="description" content="Request flow, app map, identifiers, branding, draft/publish and storage.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fitz.dakidarts.com/architecture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FITZ">
+<meta property="og:title" content="Architecture">
+<meta property="og:description" content="Request flow, app map, identifiers, branding, draft/publish and storage.">
+<meta property="og:url" content="https://fitz.dakidarts.com/architecture.html">
+<meta property="og:image" content="https://fitz.dakidarts.com/assets/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4553A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css?v=8259ceacab">
+<script>
+(function(){try{var t=localStorage.getItem('fitz-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body class="docs-body">
+<header class="docs-topbar">
+  <button class="docs-menu-btn docs-icon-btn" type="button" data-docs-menu aria-label="Menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="docs-brand" href="index.html">FITZ <span>Docs</span></a>
+  <div class="docs-topbar-links">
+    <a href="features.html">Features</a>
+    <a href="overview.html">Manual</a>
+    <a href="deployment.html">Deploy</a>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+    <a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy</a>
+  </div>
+  <button class="docs-search-btn" type="button" data-docs-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <button class="docs-icon-btn" type="button" data-docs-theme aria-label="Toggle theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html" class="active">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-card">
+    <span class="docs-side-kicker">Live product</span>
+    <strong>Walk the whole studio.</strong>
+    <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
+    <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>13 Dec 2026</span></div>
+</aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Reference</span></div>
+      <h1>Architecture</h1>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#request-flow">Request flow</a><a class="" href="#apps">Apps</a><a class="" href="#identifiers">Identifiers</a><a class="" href="#dynamic-branding">Dynamic branding</a><a class="" href="#draft-publish">Draft/publish</a><a class="" href="#storage">Storage</a><a class="" href="#editions">Editions</a></nav>
+
+<p>FITZ is one Django project with a small number of deep apps. The public site, the staff console and the Studio all run from the same process and database.</p>
+<h2 id="request-flow">Request flow</h2>
+<pre><code class="language-">public request ──► Locale ─► Maintenance ─► Demo guard ─► License lock ─► Audit ─► Analytics
+                                  │
+                                  ├─ CMS catch-all / archive / detail views
+                                  └─ block renderer ─► templates/cms/blocks/*.html
+
+/space request  ──► staff decorator ─► dashboard views ─► templates/dashboard/*.html
+/studio request ──► staff decorator ─► Studio shell ─► JSON API (draft/publish/revisions)</code></pre>
+<h2 id="apps">Apps</h2>
+<div class="table-wrap"><table><thead><tr><th>App</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>core</code></td><td>Base models (<code>UUIDModel</code>, <code>PublishableModel</code>, <code>SingletonModel</code>), <code>SiteSettings</code>, <code>ThemeSettings</code>, menus, audit log, health, middleware, template filters</td></tr><tr><td><code>accounts</code></td><td>Custom email user, roles, login telemetry, customer account pages</td></tr><tr><td><code>cms</code></td><td>Pages, ordered blocks, block registry, renderer, draft/publish service, Studio API</td></tr><tr><td><code>content</code></td><td>Projects, posts, products, services, comments, testimonials</td></tr><tr><td><code>commerce</code></td><td>Orders, payments, provider config, coupons, downloads, licenses, reviews, webhooks</td></tr><tr><td><code>services</code></td><td>Inquiries, engagements, proposals, milestones, deliverables, time, notes</td></tr><tr><td><code>newsletter</code></td><td>Lists, subscribers, templates, campaigns, providers, sends, events, suppressions</td></tr><tr><td><code>media_library</code></td><td>Folders, assets, metadata and generated webp variants</td></tr><tr><td><code>taxonomy</code></td><td>Shared categories and tags per collection</td></tr><tr><td><code>banners</code></td><td>Placements, scheduling, weighted variants, frequency caps, click/impression telemetry</td></tr><tr><td><code>notifications</code></td><td>In-app notifications, archive state, filters and preferences</td></tr><tr><td><code>support</code></td><td>Contact inbox, tickets, thread messages, canned responses</td></tr><tr><td><code>analytics</code></td><td>Page views, events, daily metrics, search queries</td></tr><tr><td><code>search</code></td><td>Database-agnostic inverted index, accent-folding tokenizer, ranked prefix search, reindex command and query telemetry</td></tr><tr><td><code>licensing</code></td><td>LicenseHub client, activation state, enforcement middleware</td></tr><tr><td><code>dashboard</code></td><td>Staff console: resources, forms, workspaces and settings</td></tr></tbody></table></div>
+<h2 id="identifiers">Identifiers</h2>
+<p>Internal joins use big integer primary keys. Every object exposed to a user has <code>public_id = UUIDField(default=uuid.uuid4)</code>. Dashboard and Studio URLs use the UUID; public content uses a slug. Human-readable numbers (<code>PLX-202605-A1B2C3</code> orders, <code>TKT-...</code> tickets, <code>PLX-...</code> product licenses) are display-only.</p>
+<h2 id="dynamic-branding">Dynamic branding</h2>
+<p><code>SiteSettings</code> and <code>ThemeSettings</code> are singletons cached for five minutes and cleared on save. <code>templates/partials/theme_tokens.html</code> is the only place that turns theme settings into CSS variables. Context processors expose <code>site</code>, <code>brand</code>, <code>theme</code>, menus and edition flags to every template.</p>
+<p>Buyer-editable strings may contain placeholders (<code>{brand}</code>, <code>{email}</code>, <code>{city}</code>, <code>{year}</code>, ...) resolved by <code>SiteSettings.resolve()</code> or the <code>brand_copy</code> template filter.</p>
+<h2 id="draft-publish">Draft/publish</h2>
+<p><code>Page</code> stores the live block rows plus an optional <code>draft_snapshot</code> JSON document and a monotonic <code>draft_version</code>. The Studio autosaves the document with optimistic concurrency; publishing validates it, applies page fields, synchronises <code>PageBlock</code> rows, clears the draft and writes a <code>PageRevision</code>. Preview tokens are signed and expire after one hour.</p>
+<h2 id="storage">Storage</h2>
+<p>Public media uses the <code>public_media</code> storage: S3 + CloudFront when <code>AWS_STORAGE_BUCKET_NAME</code> is set, otherwise <code>media/public/</code>. Private uploads (product files, deliverables) use the default local storage under <code>media/private/</code> and are only served by the authenticated download view; Nginx and the development URL conf both refuse to serve that prefix. <code>MediaAsset</code> generates <code>micro</code>, <code>thumb</code> and <code>preview</code> webp variants with Pillow, stores their storage names, and records dimensions, MIME type, checksum and usage.</p>
+<h2 id="editions">Editions</h2>
+<p><code>config/edition.py</code> is the single edition marker. <code>scripts/build_distribution.py</code> stages an archive per edition, prunes the licensing app for Codester/demo, rewrites the marker, and scans for secrets and personal paths before zipping.</p>
+      <nav class="docs-pager"><a class="prev" href="testing.html"><span>Previous</span>Testing</a><a class="next" href="roadmap.html"><span>Next</span>Roadmap</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="docs-brand" href="index.html">FITZ</a>
+      <p>An editorial portfolio, shop and studio platform for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
+</footer>
+<div class="docs-modal" id="docsSearchModal" hidden>
+  <div class="docs-modal-card" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="docs-modal-head">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearchInput" type="search" placeholder="Search the manual..." aria-label="Search the manual">
+      <button class="docs-icon-btn" type="button" data-docs-close aria-label="Close">✕</button>
+    </div>
+    <div class="docs-modal-results" id="docsSearchResults"></div>
+    <div class="docs-modal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=8259ceacab"></script>
+</body>
+</html>
