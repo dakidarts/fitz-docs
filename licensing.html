@@ -47,7 +47,7 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>14 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>15 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -57,7 +57,7 @@
 
 <p>The Dakidarts® edition activates against the LicenseHub at <code>https://dakidarts.com/api/licensing/v1/</code>.</p>
 <h2 id="activate">Activate</h2>
-<pre><code class="language-bash">python manage.py license_activate PLX-XXXX-XXXX-XXXX --domain studio.example.com</code></pre>
+<pre><code class="language-bash">python manage.py license_activate XXXX-XXXX-XXXX-XXXX --domain studio.example.com</code></pre>
 <p>Or sign in to <code>/space/license/</code>, paste the key and press <strong>Activate</strong>. The response includes an Ed25519-signed certificate which is verified locally before the license is trusted.</p>
 <h2 id="what-the-license-unlocks">What the license unlocks</h2>
 <p>Writes. The middleware blocks <code>POST</code>, <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code> with a <code>402</code> response until an active, verified license exists. Reads, sign-in and the license page stay available so the owner can always activate.</p>
