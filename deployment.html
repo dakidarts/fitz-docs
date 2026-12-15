@@ -53,7 +53,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Ship</span></div>
       <h1>Deployment</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#requirements">Requirements</a><a class="" href="#environment">Environment</a><a class="" href="#release">Release</a><a class="" href="#health-probes">Health probes</a><a class="" href="#static-and-media">Static and media</a><a class="" href="#demo-vps-public-preview">Demo VPS (public preview)</a><a class="" href="#documentation-site">Documentation site</a><a class="" href="#scheduled-work">Scheduled work</a><a class="" href="#backups">Backups</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#requirements">Requirements</a><a class="" href="#environment">Environment</a><a class="" href="#release">Release</a><a class="" href="#https-behind-a-proxy">HTTPS behind a proxy</a><a class="" href="#health-probes">Health probes</a><a class="" href="#static-and-media">Static and media</a><a class="" href="#demo-vps-public-preview">Demo VPS (public preview)</a><a class="" href="#documentation-site">Documentation site</a><a class="" href="#scheduled-work">Scheduled work</a><a class="" href="#backups">Backups</a></nav>
 
 <h2 id="requirements">Requirements</h2>
 <ul>
@@ -83,6 +83,8 @@ python manage.py seed_fitz        # first install only
 python manage.py createsuperuser    # optional additional owner
 gunicorn config.wsgi:application --bind 127.0.0.1:8048 --workers 3</code></pre>
 <p><code>deploy/release.sh</code> does pull → install → migrate → collectstatic → restart → health probe. <code>deploy/gunicorn.service</code> and <code>deploy/nginx.conf</code> are starting points; edit the user, paths and domain.</p>
+<h2 id="https-behind-a-proxy">HTTPS behind a proxy</h2>
+<p>The deployment kit's nginx terminates TLS and forwards <code>X-Forwarded-Proto: https</code>. Django trusts that header (<code>SECURE_PROXY_SSL_HEADER</code>); set <code>DJANGO_TRUST_X_FORWARDED_PROTO=0</code> if the app is ever reachable without a proxy, since the header is spoofable. Redirects, <code>is_secure()</code> checks and secure cookies behave correctly with it on. Only trust the header when the app is reachable solely through your proxy (the kit binds gunicorn to <code>127.0.0.1</code>).</p>
 <h2 id="health-probes">Health probes</h2>
 <ul>
 <li><code>/health/</code> - liveness, returns service + version.</li>
