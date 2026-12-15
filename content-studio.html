@@ -40,7 +40,7 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html" class="active">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html" class="active">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
@@ -53,7 +53,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Content Studio</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#data-model">Data model</a><a class="" href="#block-registry">Block registry</a><a class="" href="#rendering">Rendering</a><a class="" href="#draft-publish-flow">Draft / publish flow</a><a class="" href="#studio-ui">Studio UI</a><a class="" href="#collection-revisions">Collection revisions</a><a class="" href="#page-renames-keep-their-links">Page renames keep their links</a><a class="" href="#starter-pages">Starter pages</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#data-model">Data model</a><a class="" href="#block-registry">Block registry</a><a class="" href="#rendering">Rendering</a><a class="" href="#draft-publish-flow">Draft / publish flow</a><a class="" href="#studio-ui">Studio UI</a><a class="" href="#theme-panel">Theme panel</a><a class="" href="#seo-panel-and-public-tags">SEO panel and public tags</a><a class="" href="#collection-revisions">Collection revisions</a><a class="" href="#page-renames-keep-their-links">Page renames keep their links</a><a class="" href="#starter-pages">Starter pages</a></nav>
 
 <p>Every public section is a block. The Studio is the visual editor for pages.</p>
 <h2 id="data-model">Data model</h2>
@@ -105,19 +105,20 @@ BlockDefinition(slug, name, category, icon, description, fields, regions, detail
 <h2 id="studio-ui">Studio UI</h2>
 <p><code>templates/dashboard/studio/editor.html</code> + <code>static/dashboard/js/studio-editor.js</code> + <code>static/dashboard/css/studio.css</code>.</p>
 <ul>
-<li>left rail: the page's sections (drag reorder, move, duplicate, delete,</li>
-<p>visibility) plus a searchable library; <strong>Add section</strong> opens a modal with a rendered preview of every block,</p>
-<li>reusable section presets: bookmark the current block and it appears under</li>
-<p>"Saved sections" in the add modal,</p>
-<li>centre: iframe preview at a true 1440/768/390 CSS viewport, scaled to the</li>
-<p>canvas so desktop media queries stay honest; clicking a block in the iframe selects it,</p>
-<li>right rail: schema-driven fields, repeaters, rich text, media picker,</li>
-<p>region selector, anchor/CSS class, duplicate/delete,</p>
-<li>topbar: undo/redo, save state, theme, history drawer, page settings drawer,</li>
-<p>publish,</p>
-<li>autosave every 2.2 s of idle time, preview refresh after save.</li>
+<li><strong>Left rail</strong>: vertical tool rail with <strong>Sections</strong> (layers for drag reorder,</li>
+<p>move, duplicate, delete, visibility), <strong>Section library</strong> (searchable, with rendered previews of every block and saved section presets), <strong>Theme</strong> (live light/dark token editor backed by <code>/api/cms/theme/</code>), <strong>SEO &amp; sharing</strong> (Google and social previews, title/description counters, canonical URL validation, og:image media picker, no-index/visibility/sitemap/search flags and per-language fields), <strong>History</strong> (revisions with preview/restore) and <strong>Page settings</strong>. Media library and Navigation shortcuts sit at the foot of the rail.</p>
+<li><strong>Centre</strong>: iframe preview at a true 1440/768/390 CSS viewport, scaled to the</li>
+<p>canvas so desktop media queries stay honest; clicking a block in the iframe selects it.</p>
+<li><strong>Right rail</strong>: schema-driven fields, repeaters, rich text, media picker,</li>
+<p>region selector, anchor/CSS class, duplicate/delete.</p>
+<li><strong>Topbar</strong>: undo/redo, save state, device switch, theme toggle, page</li>
+<p>settings, preview, publish.</p>
 </ul>
 <p>The page lock API prevents two editors from overwriting each other. The lock is released on unload and expires after 20 minutes.</p>
+<h2 id="theme-panel">Theme panel</h2>
+<p><code>GET/POST /api/cms/theme/</code> returns and saves the page-editor token overrides (light and dark colours, fonts, radius, custom CSS) for the active theme. The rail shows a live token preview and saves through the same draft-safe channel as the page; publishing updates <code>ThemeSettings</code> so the public site and console pick up the change immediately.</p>
+<h2 id="seo-panel-and-public-tags">SEO panel and public tags</h2>
+<p>The SEO panel edits <code>seo_title</code>, <code>seo_description</code>, <code>canonical_url</code>, <code>og_image</code>, <code>robots_noindex</code>, <code>status</code> and sitemap/search flags. Values flow through the draft document and version guard, then publish to the <code>Page</code> row. The public head (<code>templates/public/base.html</code>) honours the canonical URL, <code>robots noindex</code>, Open Graph/Twitter title, description and image, and the sitemap/search index respect the flags. Invalid canonical URLs are rejected with a field error before save; the media picker attaches a <code>MediaAsset</code> as the social image. Duplicate and revision flows preserve the SEO fields.</p>
 <h2 id="collection-revisions">Collection revisions</h2>
 <p>Content items (projects, posts, products, services) keep their own revision history. Every console save stores a snapshot of fields, media and taxonomy in <code>ContentRevision</code>; the edit page lists the last 20, opens an old snapshot in the form for review, and applies it only when you save. The latest 50 are kept and the history is deleted with the item.</p>
 <h2 id="page-renames-keep-their-links">Page renames keep their links</h2>
@@ -132,7 +133,7 @@ BlockDefinition(slug, name, category, icon, description, fields, regions, detail
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="docs-brand" href="index.html">FITZ</a>
-      <p>An editorial portfolio, shop and studio platform for Django.</p>
+      <p>A complete multi-club gym platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>

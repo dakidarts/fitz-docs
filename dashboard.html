@@ -40,7 +40,7 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html" class="active">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html" class="active">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
@@ -53,15 +53,15 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Dashboard &amp; design system</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#rules">Rules</a><a class="" href="#layout">Layout</a><a class="" href="#key-files">Key files</a><a class="" href="#roles">Roles</a><a class="" href="#security">Security</a><a class="" href="#settings-workbench">Settings workbench</a><a class="" href="#accessibility">Accessibility</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#rules">Rules</a><a class="" href="#layout">Layout</a><a class="" href="#key-files">Key files</a><a class="" href="#roles">Roles</a><a class="" href="#security">Security</a><a class="" href="#settings-workbench">Settings workbench</a><a class="" href="#media-drawer-and-lightbox">Media drawer and lightbox</a><a class="" href="#customer-account">Customer account</a><a class="" href="#accessibility">Accessibility</a></nav>
 
 <p>The staff console (<code>/space/</code>) and the Studio (<code>/space/editor/</code>) are built with the shared dashboard framework supplied with the project: a Bootstrap 5 admin layout (sidebar + sticky topbar + cards + tables + forms + dropdowns) with Bootstrap Icons.</p>
 <h2 id="rules">Rules</h2>
 <ul>
 <li>Use the framework's structure and components. Re-skin with FITZ colours in</li>
 <p><code>static/dashboard/css/fitz-admin.css</code>; do not introduce a second admin framework and never load Django's built-in admin CSS.</p>
-<li>The palette is paper, ink and one accent. The sidebar is ink; the accent is</li>
-<p>terracotta. Status colours are muted and always paired with a label.</p>
+<li>The palette is paper, ink and one accent. Status colours are muted and always</li>
+<p>paired with a label. The sidebar, profile card, links, active pill, badges and logo follow <code>--sidebar-*</code> theme tokens: light surface with ink text in light mode, deep ink <code>#0D1219</code> with light text in dark mode, and an accessible accent active state in both.</p>
 <li><strong>No dots.</strong> No status dots, pulsing indicators or dot separators. Use icons,</li>
 <p>chips, labels or <code>/</code>.</p>
 <li>Every long list paginates: resource tables, media, ticket threads and account</li>
@@ -81,7 +81,7 @@
    └─ .footer-custom</code></pre>
 <p>The Studio is a separate full-screen shell: topbar, three-column grid (<code>300px | 1fr | 340px</code>) and drawers. It shares the palette but not the sidebar.</p>
 <h2 id="key-files">Key files</h2>
-<div class="table-wrap"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>templates/dashboard/base.html</code></td><td>console shell</td></tr><tr><td><code>templates/dashboard/partials/sidebar.html</code></td><td>grouped navigation</td></tr><tr><td><code>templates/dashboard/partials/topbar.html</code></td><td>search, quick actions, notifications, profile</td></tr><tr><td><code>templates/dashboard/generic_list.html</code></td><td>paginated resource table</td></tr><tr><td><code>static/dashboard/css/fitz-admin.css</code></td><td>FITZ skin + dark mode</td></tr><tr><td><code>static/dashboard/js/fitz-admin.js</code></td><td>tabs, bulk bars, reveals, rich text</td></tr><tr><td><code>templates/dashboard/studio/editor.html</code></td><td>Studio shell</td></tr><tr><td><code>static/dashboard/css/studio.css</code></td><td>Studio layout</td></tr><tr><td><code>static/dashboard/js/studio-editor.js</code></td><td>Studio controller</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>templates/dashboard/base.html</code></td><td>console shell</td></tr><tr><td><code>templates/dashboard/partials/sidebar.html</code></td><td>grouped navigation</td></tr><tr><td><code>templates/dashboard/partials/topbar.html</code></td><td>search, quick actions, notifications, profile</td></tr><tr><td><code>templates/dashboard/generic_list.html</code></td><td>paginated resource table</td></tr><tr><td><code>static/dashboard/css/fitz-admin.css</code></td><td>FITZ skin + dark mode</td></tr><tr><td><code>static/dashboard/js/fitz-admin.js</code></td><td>tabs, bulk bars, reveals, rich text</td></tr><tr><td><code>templates/dashboard/studio/editor.html</code></td><td>Studio shell</td></tr><tr><td><code>static/dashboard/css/studio.css</code></td><td>Studio layout</td></tr><tr><td><code>static/dashboard/js/studio-editor.js</code></td><td>Studio controller</td></tr><tr><td><code>templates/newsletter/email_studio_editor.html</code></td><td>Email Studio block editor</td></tr><tr><td><code>templates/dashboard/marketing/banner_editor.html</code></td><td>Banner Studio builder</td></tr><tr><td><code>static/dashboard/js/media-drawer.js</code></td><td>Media telemetry/action drawer</td></tr><tr><td><code>static/dashboard/js/media-lightbox.js</code></td><td>Full-image media lightbox</td></tr><tr><td><code>static/dashboard/css/media-drawer.css</code></td><td>Drawer and lightbox styles</td></tr></tbody></table></div>
 <h2 id="roles">Roles</h2>
 <p><code>User.can_access_space(path)</code> is the single gate:</p>
 <div class="table-wrap"><table><thead><tr><th>Role</th><th>Can open</th></tr></thead><tbody><tr><td>Owner / Administrator</td><td>everything</td></tr><tr><td>Staff</td><td>operations and content, but not settings, users or licensing</td></tr><tr><td>Editor</td><td>content, Studio, services, audience and marketing; no orders, payments, customers, webhooks, audit, health, settings, users or licensing</td></tr></tbody></table></div>
@@ -89,7 +89,12 @@
 <h2 id="security">Security</h2>
 <p>Staff can enable TOTP and recovery codes at <code>/accounts/2fa/</code> (allauth.mfa). The account Security page links to it. Encourage it for every owner account.</p>
 <h2 id="settings-workbench">Settings workbench</h2>
-<p>Tabs: Identity, Theme &amp; type, Languages, SEO &amp; analytics, Commerce, Social links, Features, Payments, Sign-in providers, Distribution. Theme shows a live token preview; flat JSON fields use a key/value editor rather than raw JSON.</p>
+<p>Tabs: Identity, Theme &amp; type, Languages, SEO &amp; analytics, Commerce, Social links, Features, Payments, Messaging, Sign-in providers, Distribution and Storage &amp; CDN. Theme shows a live token preview; flat JSON fields use a key/value editor rather than raw JSON. Storage &amp; CDN surfaces runtime S3 and CloudFront settings with write-only secrets, connection test, invalidation and sync.</p>
+<h2 id="media-drawer-and-lightbox">Media drawer and lightbox</h2>
+<p>The media library (<code>/space/media/</code>) keeps its grid on the page and opens a right-side drawer (<code>/space/media/&lt;uuid&gt;/drawer/</code>) with hero preview, all metadata (dimensions, MIME, size, bytes, folder, tags, alt/caption/credit, checksum, uploader, timestamps, focal point, usage count, visibility and CDN sync) plus edit, visibility, folder, variants, sync and delete actions. The drawer scrolls independently of the page; cards expose Preview, Details, Copy URL and full detail actions.</p>
+<p>The full-image lightbox (<code>static/dashboard/js/media-lightbox.js</code>) opens from any card Preview button or the drawer hero. It supports zoom (25–400%, buttons, wheel, double-click), rotate, reset, pan when zoomed/rotated, prev/next, swipe, keyboard shortcuts (Esc, arrows, +, -, 0, R), fullscreen, download, copy URL, open original, open details, and a responsive facts panel with an info toggle under 960 px. It updates live when drawer edits save.</p>
+<h2 id="customer-account">Customer account</h2>
+<p><code>/account/</code> is a member workspace with profile photo upload/remove, grouped left navigation, a dark membership spotlight card, stat cards, upcoming bookings timeline, recent orders table, downloads/licenses, support tickets and responsive single-column layout at phone widths.</p>
 <h2 id="accessibility">Accessibility</h2>
 <ul>
 <li>Landmarks and heading order are preserved.</li>
@@ -107,7 +112,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="docs-brand" href="index.html">FITZ</a>
-      <p>An editorial portfolio, shop and studio platform for Django.</p>
+      <p>A complete multi-club gym platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>

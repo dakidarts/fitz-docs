@@ -40,7 +40,7 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html" class="active">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html" class="active">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
@@ -53,7 +53,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Newsletter &amp; email</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#audience">Audience</a><a class="" href="#double-opt-in">Double opt-in</a><a class="" href="#lists-segments-and-imports">Lists, segments and imports</a><a class="" href="#email-studio">Email studio</a><a class="" href="#providers">Providers</a><a class="" href="#campaigns">Campaigns</a><a class="" href="#telemetry">Telemetry</a><a class="" href="#notification-emails">Notification emails</a><a class="" href="#provider-webhooks">Provider webhooks</a><a class="" href="#email-templates">Email templates</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#audience">Audience</a><a class="" href="#double-opt-in">Double opt-in</a><a class="" href="#lists-segments-and-imports">Lists, segments and imports</a><a class="" href="#email-studio">Email Studio</a><a class="sub" href="#editable-system-templates">Editable system templates</a><a class="" href="#campaigns-and-campaigns-editor">Campaigns and campaigns editor</a><a class="" href="#providers">Providers</a><a class="" href="#campaigns">Campaigns</a><a class="" href="#telemetry">Telemetry</a><a class="" href="#notification-emails">Notification emails</a><a class="" href="#provider-webhooks">Provider webhooks</a><a class="" href="#email-templates">Email templates</a></nav>
 
 <h2 id="audience">Audience</h2>
 <ul>
@@ -86,10 +86,26 @@
 <p><code>status</code>, <code>language</code>, <code>source</code> optional) and exported with the current filters. Every subscriber has a detail page with lists, recent sends and events, resend-confirmation, activate/unsubscribe and delete.</p>
 <li>A list's welcome template is sent once when a subscriber activates.</li>
 </ul>
-<h2 id="email-studio">Email studio</h2>
+<h2 id="email-studio">Email Studio</h2>
+<p>The template editor (<code>/space/email-templates/&lt;uuid&gt;/</code>) is a full-screen block editor modelled on the Content Studio: a left layers rail (search, drag or keyboard reorder, duplicate, remove, add block), a centre preview at desktop, tablet and mobile widths, and a right inspector driven by the block schema.</p>
+<ul>
+<li><strong>12 block types</strong>: heading, eyebrow, rich text, image, button, quote,</li>
+<p>callout, divider, spacer, columns repeater, product/order summary and HTML.</p>
+<li><strong>Rich text</strong> with formatting toolbar and HTML source toggle; image blocks</li>
+<p>open the media library picker (search, paging, upload) and insert the chosen asset.</p>
+<li><strong>Starter library</strong> (<code>apps/newsletter/email_starters.py</code>) for welcome,</li>
+<p>receipt, reset, booking, digest, newsletter, offer and class invite layouts.</p>
+<li><strong>Save / Publish</strong> with undo/redo, unsaved state, live server-rendered</li>
+<p>previews and standalone preview endpoints: <code>/space/email-templates/preview/</code>, <code>/space/email-templates/&lt;uuid&gt;/preview/</code> and <code>/space/email-templates/&lt;uuid&gt;/preview-blocks/</code>.</p>
+<li>The template list (<code>/space/email-templates/</code>) renders each row inside a</li>
+<p>scaled live preview iframe with category filters and search.</p>
+</ul>
+<h3 id="editable-system-templates">Editable system templates</h3>
+<p><code>ensure_system_templates()</code> seeds one system <code>EmailTemplate</code> per event from <code>apps/newsletter/email_events.py</code>: 22 app events (orders, downloads, abandoned carts, refunds, bookings, waitlist, reminders, membership failure/pause/ renewal, invites, review/comment approvals, proposals, support/contact replies, newsletter confirm/welcome, notification digest, contact and service inquiries) plus 12 allauth account emails through <code>FitzAccountAdapter</code>. Each row stores editable blocks, compiled HTML and plain text. <code>send_transactional()</code> renders the event template when present and falls back to the original inline email when a row is deleted or emptied. Legacy rows created before blocks existed open as an editable rich-text block wrapping their HTML.</p>
+<h2 id="campaigns-and-campaigns-editor">Campaigns and campaigns editor</h2>
 <p>Campaigns support <strong>Save</strong>, <strong>Schedule</strong>, <strong>Send test</strong> (to the signed-in staff), <strong>Duplicate</strong>, a live HTML preview and a recent-sends table. A new campaign can start from an email template with <code>/space/campaigns/new/?template=&lt;uuid&gt;</code>.</p>
 <h2 id="providers">Providers</h2>
-<p><code>EmailProviderConfig</code> supports SMTP, SendGrid, Mailgun, Postmark and the console backend, with encrypted secrets, from identity, daily limits and a default flag. Provider dispatch lives in <code>apps/newsletter/services.py</code>.</p>
+<p><code>EmailProviderConfig</code> supports SMTP, SendGrid, Mailgun, Postmark, Resend, Amazon SES and the console backend, with encrypted secrets, from identity, daily limits and a default flag. Provider dispatch lives in <code>apps/newsletter/services.py</code>.</p>
 <h2 id="campaigns">Campaigns</h2>
 <p><code>Campaign</code> stores subject, preheader, from/reply-to, lists/segment, provider, HTML/text, status, schedule and cached performance counters.</p>
 <p>Sending (<code>send_campaign</code>):</p>
@@ -125,8 +141,8 @@
 </ul>
 <p>Bounces, complaints, opens, clicks and unsubscribes update the <code>EmailSend</code>, the subscriber status, the suppression list and the campaign counters. Duplicate events are ignored by a unique <code>(send, kind, url)</code> constraint.</p>
 <h2 id="email-templates">Email templates</h2>
-<p><code>EmailTemplate</code> is a reusable named template with category, subject, preheader, HTML, text, optional block JSON and a thumbnail. Transactional emails (<code>templates/emails/*.html</code>) are rendered with <code>send_template()</code>, which injects <code>site</code> and <code>theme</code> so every email is branded dynamically.</p>
-      <nav class="docs-pager"><a class="prev" href="services.html"><span>Previous</span>Fitness & services workspace</a><a class="next" href="search.html"><span>Next</span>Search</a></nav>
+<p><code>EmailTemplate</code> is a reusable named template with category, subject, preheader, HTML, text, block JSON (<code>blocks</code>), optional thumbnail and an <code>is_system</code> flag. <code>compile_blocks()</code> compiles blocks to email-safe HTML on save; <code>send_template()</code>/<code>send_transactional()</code> inject <code>site</code> and <code>theme</code> and absolutize root-relative links and images so every email is branded and works in real mail clients. Inline emails under <code>templates/emails/</code> remain the code fallback.</p>
+      <nav class="docs-pager"><a class="prev" href="services.html"><span>Previous</span>Fitness & services workspace</a><a class="next" href="banners.html"><span>Next</span>Banner Studio</a></nav>
     </article>
   </main>
 </div>
@@ -134,7 +150,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="docs-brand" href="index.html">FITZ</a>
-      <p>An editorial portfolio, shop and studio platform for Django.</p>
+      <p>A complete multi-club gym platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>

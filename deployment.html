@@ -40,7 +40,7 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html" class="active">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html" class="active">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
@@ -94,15 +94,18 @@ gunicorn config.wsgi:application --bind 127.0.0.1:8048 --workers 3</code></pre>
 <ul>
 <li><code>collectstatic</code> writes to <code>staticfiles/</code>; Nginx serves it at <code>/static/</code>.</li>
 <li>Public media is served from <code>media/</code> by Nginx in a simple setup, or from S3 +</li>
-<p>CloudFront when <code>AWS_STORAGE_BUCKET_NAME</code> is set.</p>
+<p>CloudFront when <code>AWS_STORAGE_BUCKET_NAME</code> is set. Runtime <strong>Settings → Storage &amp; CDN</strong> overrides environment storage (DB wins), stores secrets encrypted and write-only, supports a live connection test, CloudFront invalidation and CDN-only delivery (local <code>/media/</code> serving is refused once a bucket is configured).</p>
 <li>Private product files and service deliverables stay under <code>media/private</code></li>
 <p>and are only served through authenticated Django views.</p>
 </ul>
+<p>After configuring a bucket, upload existing public files once:</p>
+<pre><code class="language-bash">python manage.py sync_media_to_cdn --dry-run
+python manage.py sync_media_to_cdn --invalidate</code></pre>
 <h2 id="demo-vps-public-preview">Demo VPS (public preview)</h2>
 <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Host</td><td>operator VPS</td></tr><tr><td>App path</td><td><code>/srv/fitz</code></td></tr><tr><td>Gunicorn</td><td><code>127.0.0.1:8048</code></td></tr><tr><td>systemd service</td><td><code>fitz-demo</code></td></tr><tr><td>Public URL</td><td><code>https://demo-fitz.dakidarts.com</code></td></tr><tr><td>Docs URL</td><td><code>https://fitz.dakidarts.com</code></td></tr></tbody></table></div>
 <p><code>deploy/demo/prepare.sh</code> renders the systemd unit, Nginx config and <code>.env</code> for the demo. <code>deploy/demo/release.sh</code> runs the generic release with <code>SERVICE_NAME=fitz-demo</code> and <code>HEALTH_PORT=8048</code>. Generated files stay out of git.</p>
 <h2 id="documentation-site">Documentation site</h2>
-<p>The customer manual is generated into <code>documentations/</code> by <code>scripts/build_documentation.py</code>. That directory is its own Git repository and is published to Cloudflare Pages (or equivalent) at <code>https://fitz.dakidarts.com</code>. Never hand-edit generated HTML.</p>
+<p>The customer manual is generated into <code>documentations/</code> by <code>scripts/build_documentation.py</code>. That directory is its own Git repository and is published to Cloudflare Pages (or equivalent) at <code>https://fitz.dakidarts.com</code>. The builder also generates the professional GitHub <code>README.md</code>, logo copy, local SVG badges and screenshot gallery. Refresh captures from a running seeded server with <code>python scripts/capture_docs_shots.py</code>, then rebuild. Never hand-edit generated HTML or README.</p>
 <h2 id="scheduled-work">Scheduled work</h2>
 <p>Publishing scheduled pages, sending scheduled campaigns and advancing banners is handled by one command:</p>
 <pre><code class="language-bash">python manage.py run_scheduled --dry-run
@@ -124,7 +127,7 @@ python manage.py create_backup --confirm --s3   # BACKUP_S3_BUCKET</code></pre>
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="docs-brand" href="index.html">FITZ</a>
-      <p>An editorial portfolio, shop and studio platform for Django.</p>
+      <p>A complete multi-club gym platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>

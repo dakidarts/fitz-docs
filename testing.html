@@ -40,7 +40,7 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html" class="active">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html" class="active">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
@@ -104,7 +104,8 @@
 <li>Bulk publish/draft, subscriber import/export/detail, welcome emails, multi-file</li>
 <p>media upload and segment/list editors.</p>
 </ul>
-<p>Current count: 170 tests in the source edition; the Codester archive keeps 169 (the licensing lock test is pruned with the licensing app).</p>
+<p>Current count: <strong>678 tests</strong> in the source edition; the Codester archive prunes the licensing-specific lock tests along with the licensing app.</p>
+<p>Newer suites cover Email Studio blocks/events/allauth adapters, Banner Studio presets/previews/popups/telemetry, Media drawer/lightbox/runtime StorageSettings and CDN serving, Content Studio left rail/theme/SEO/publish, the redesigned account area and the console audit fixes (filters, notification fallback, mobile contrast, chart tokenisation).</p>
 <h2 id="required-before-a-commit">Required before a commit</h2>
 <pre><code class="language-bash">.venv/bin/python manage.py check
 .venv/bin/python manage.py makemigrations --check --dry-run
@@ -122,6 +123,7 @@
 <li>a designed <code>.dash-empty</code> state when a list is searched with no matches.</li>
 </ul>
 <p>Result: <strong>0 failures</strong>. A 390 px iframe pass over the dashboard, a list, settings, media, order detail, ticket detail, Studio and the account area found <strong>no horizontal overflow</strong>; the dashboard sidebar and Studio rail stay off-canvas and the Studio topbar does not overflow.</p>
+<p>A follow-up live browser pass over <strong>96 console surfaces plus 302 discovered links</strong> found zero 404/500 responses. Media drawer/lightbox checks covered desktop and 390 px layouts (drawer content scrolls 2454 px inside a 778 px viewport, hero preview 465×300 with <code>object-fit: contain</code>, lightbox image contained with zero horizontal overflow).</p>
 <p>A follow-up pass over the search and provider surfaces (<code>/search/</code>, <code>/space/search/</code>, payments settings and the email-provider detail) checked console errors, light/dark tokens and 390 px overflow. It found long webhook URLs overflowing their card at phone width; <code>.dash-mono</code> now wraps anywhere and both pages measure <code>scrollWidth == clientWidth</code> again.</p>
       <nav class="docs-pager"><a class="prev" href="distribution.html"><span>Previous</span>Distribution</a><a class="next" href="architecture.html"><span>Next</span>Architecture</a></nav>
     </article>
@@ -131,7 +133,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="docs-brand" href="index.html">FITZ</a>
-      <p>An editorial portfolio, shop and studio platform for Django.</p>
+      <p>A complete multi-club gym platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>

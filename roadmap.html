@@ -40,7 +40,7 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html" class="active">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html" class="active">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
@@ -59,17 +59,17 @@
 <h2 id="shipped-in-this-build">Shipped in this build</h2>
 <ul>
 <li>Dynamic branding, theme tokens, six-language shell, RTL, translated navigation.</li>
-<li>Full CMS with block registry, three-pane Studio, rendered section library, true device previews, draft/publish, revisions, locks, autosave, media picker, page settings, reusable section presets.</li>
+<li>Full CMS with block registry, three-pane Studio, left rail (Sections, Library, Theme tokens, SEO &amp; sharing previews, History, Settings), rendered section library, true device previews, draft/publish, revisions, locks, autosave, media picker, reusable section presets and SEO round-trip to public meta tags.</li>
 <li>Projects, posts, products and services with archives, details and dashboard CRUD.</li>
 <li>Product checkout, manual payments, Stripe/PayPal/Flutterwave v4 clients, signed webhooks, downloads, product licenses, order workspace.</li>
 <li>Service inquiry → engagement workspace with milestones, time and notes.</li>
-<li>Newsletter double opt-in, provider dispatch, campaign editor/send, email templates, provider settings.</li>
-<li>Banners with scheduling/telemetry; notifications; contact inbox; tickets; canned responses; menus; taxonomy manager; users; audit; health; first-party analytics; public search; RSS.</li>
+<li>Email Studio block editor (12 block types, media picker, undo/redo, device previews, starters, live preview cards) with every app event and allauth email as editable system templates and an inline fallback; newsletter double opt-in, provider dispatch, campaign editor/send, provider settings.</li>
+<li>Banner Studio with 26 presets (announcements, popups, slide-ins, image/video), layers, live preview, translations, targeting, frequency caps, variants and telemetry; notifications; contact inbox; tickets; canned responses; menus; taxonomy manager; users; audit; health; first-party analytics; public search; RSS.</li>
 <li>Moderated product reviews and blog comments with console moderation.</li>
-<li>Auth (email/password), provider settings for Google/GitHub/LinkedIn/Apple, styled account area.</li>
+<li>Auth (email/password), provider settings for Google/GitHub/LinkedIn/Apple, redesigned customer account workspace with profile photo, grouped navigation, membership spotlight, stats, bookings and orders.</li>
 <li>Dashboard framework re-skinned with FITZ colours; light/dark; paginated lists with thumbnails/icons; coupons, comments and taxonomy CRUD.</li>
 <li>Dakidarts® LicenseHub client and lock; Codester/demo edition plumbing; demo read-only guard.</li>
-<li>Public/private media split: public uploads through the CDN storage, purchased files never web-served.</li>
+<li>Media library telemetry/action drawer, responsive full-image lightbox (zoom/rotate/pan/swipe/keyboard/facts), runtime S3 + CloudFront StorageSettings with CDN-only serving, write-only secrets, sync/invalidate commands, usage scan and duplicate detection; public/private media split.</li>
 <li>Local/S3 backup command and deployment/distribution tooling.</li>
 <li>Two-factor authentication via allauth.mfa (TOTP + recovery codes) with a styled management page.</li>
 <li>Role-gated console (owner/admin/staff/editor), nested menus, feature flags,</li>
@@ -111,7 +111,7 @@
 <p>the provider is actually configured.</p>
 <li>A buyer-facing documentation site with a marketing homepage, a features tour,</li>
 <p>captured screenshots with a lightbox, search and a plain-language quickstart.</p>
-<li>170 tests covering the main workflows.</li>
+<li>678 tests covering the main workflows.</li>
 </ul>
 <h2 id="next-slices">Next slices</h2>
 <ol>
@@ -132,7 +132,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="docs-brand" href="index.html">FITZ</a>
-      <p>An editorial portfolio, shop and studio platform for Django.</p>
+      <p>A complete multi-club gym platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
