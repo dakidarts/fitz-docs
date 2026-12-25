@@ -40,14 +40,14 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html" class="active">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html" class="active">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>codester edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -59,7 +59,7 @@
 <pre><code class="language-bash">.venv/bin/python manage.py test apps
 # or
 .venv/bin/pytest</code></pre>
-<p>Tests live next to their apps (<code>apps/&lt;app&gt;/tests/</code>). The suite seeds a compact FITZ site with <code>seed_fitz --skip-media</code>, so it exercises the real block renderer, the CMS draft/publish service, the Studio API, checkout, signed webhooks, demo mode and license enforcement.</p>
+<p>Tests live next to their apps (<code>apps/&lt;app&gt;/tests/</code>). The suite seeds a compact FITZ site with <code>seed_fitz --skip-media</code>, so it exercises the real block renderer, the CMS draft/publish service, the Studio API, checkout, signed webhooks and demo mode.</p>
 <h2 id="what-is-covered-today">What is covered today</h2>
 <ul>
 <li>Public home, about, contact, all four archives and all four detail pages.</li>
@@ -76,7 +76,6 @@
 <li>Manual checkout → staff fulfilment → license → download.</li>
 <li>Stripe webhook signature check, fulfilment and idempotency; invalid signature rejected.</li>
 <li>Demo read-only guard (HTML and JSON).</li>
-<li>License lock blocks writes, then allows them after activation.</li>
 <li>Service inquiry → workspace lead; campaign send → per-subscriber sends.</li>
 <li>Studio media upload, encrypted payment secret retention, banner click</li>
 <p>telemetry, review moderation, menu CRUD.</p>
@@ -104,7 +103,7 @@
 <li>Bulk publish/draft, subscriber import/export/detail, welcome emails, multi-file</li>
 <p>media upload and segment/list editors.</p>
 </ul>
-<p>Current count: <strong>685 tests</strong> in the source edition; the Codester archive prunes the licensing-specific lock tests along with the licensing app.</p>
+<p>Current count: <strong>684 tests</strong> in this Codester archive (the source edition has 685; the licensing-specific lock test is pruned with the licensing app).</p>
 <p>Newer suites cover Email Studio blocks/events/allauth adapters, Banner Studio presets/previews/popups/telemetry, Media drawer/lightbox/runtime StorageSettings and CDN serving, Content Studio left rail/theme/SEO/publish, the redesigned account area and the console audit fixes (filters, notification fallback, mobile contrast, chart tokenisation).</p>
 <h2 id="required-before-a-commit">Required before a commit</h2>
 <pre><code class="language-bash">.venv/bin/python manage.py check
@@ -112,7 +111,7 @@
 .venv/bin/python manage.py test apps</code></pre>
 <p>For UI work also check light and dark mode, keyboard focus and both desktop and mobile widths in the browser. For i18n work re-run <code>compilemessages</code> and spot Arabic RTL.</p>
 <h2 id="manual-smoke-urls">Manual smoke URLs</h2>
-<div class="table-wrap"><table><thead><tr><th>Surface</th><th>URL</th></tr></thead><tbody><tr><td>Public home</td><td><code>/</code></td></tr><tr><td>Archive</td><td><code>/projects/</code>, <code>/blog/</code>, <code>/products/</code>, <code>/services/</code></td></tr><tr><td>Detail</td><td><code>/projects/meridian/</code></td></tr><tr><td>Studio</td><td><code>/space/editor/&lt;page_uuid&gt;/</code></td></tr><tr><td>Dashboard</td><td><code>/space/</code></td></tr><tr><td>Editor list</td><td><code>/space/pages/</code></td></tr><tr><td>License</td><td><code>/space/license/</code></td></tr><tr><td>Health</td><td><code>/health/ready/</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>URL</th></tr></thead><tbody><tr><td>Public home</td><td><code>/</code></td></tr><tr><td>Archive</td><td><code>/projects/</code>, <code>/blog/</code>, <code>/products/</code>, <code>/services/</code></td></tr><tr><td>Detail</td><td><code>/projects/meridian/</code></td></tr><tr><td>Studio</td><td><code>/space/editor/&lt;page_uuid&gt;/</code></td></tr><tr><td>Dashboard</td><td><code>/space/</code></td></tr><tr><td>Editor list</td><td><code>/space/pages/</code></td></tr><tr><td>Health</td><td><code>/health/ready/</code></td></tr></tbody></table></div>
 <h2 id="browser-ux-pass-latest">Browser UX pass (latest)</h2>
 <p>A logged-in Chromium pass over <strong>79 dashboard routes</strong> (all navigation entries, every settings tab, one detail page per collection, Studio, and the create forms) checked:</p>
 <ul>
@@ -137,7 +136,7 @@
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
 </footer>

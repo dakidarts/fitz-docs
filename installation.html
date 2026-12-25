@@ -40,14 +40,14 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html" class="active">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html" class="active">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>codester edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -101,8 +101,7 @@ POSTGRES_DB=fitz
 POSTGRES_USER=fitz
 POSTGRES_PASSWORD=&lt;secret&gt;
 FITZ_ENV=production
-FITZ_EDITION=dakidarts
-LICENSE_ENFORCEMENT=1</code></pre>
+FITZ_EDITION=codester</code></pre>
 <p>Then <code>migrate</code>, <code>collectstatic</code>, start Gunicorn, and put Nginx in front. See the Deployment page.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
@@ -112,12 +111,10 @@ LICENSE_ENFORCEMENT=1</code></pre>
 <p>exist and are published.</p>
 <li><strong>Media 404</strong> - in development the media route must be reached before the</li>
 <p>CMS catch-all (it is); in production Nginx or CloudFront serves it.</p>
-<li><strong>Writes return 402</strong> - the Dakidarts® license is not active. Open</li>
-<p><code>/space/license/</code> and activate, or set <code>LICENSE_ENFORCEMENT=0</code> for development.</p>
 <li><strong>Writes return 403 in demo</strong> - expected: the demo is read-only.</li>
 </ul>
 <h2 id="demo-access-chooser">Demo access chooser</h2>
-<p>In demo mode the login page shows a <strong>Demo access</strong> card above the sign-in form. Each account has a <strong>Use</strong> button that fills the form's login/username/email and password fields (visitor then presses Sign in). The card is rendered only when demo mode is active and is intentionally absent from production / Dakidarts editions.</p>
+<p>In demo mode the login page shows a <strong>Demo access</strong> card above the sign-in form. Each account has a <strong>Use</strong> button that fills the form's login/username/email and password fields (visitor then presses Sign in). The card is rendered only when demo mode is active and is intentionally absent from production builds.</p>
 <div class="table-wrap"><table><thead><tr><th>Role</th><th>Login</th><th>Password</th><th>Detail</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@fitz.example.com</code></td><td><code>DEMO_ACCOUNT_PASSWORD</code></td><td>Console, Studio, classes and memberships</td></tr><tr><td>Content editor</td><td><code>editor@fitz.example.com</code></td><td><code>fitz-editor</code></td><td>Dashboard, Studio, pages and media</td></tr><tr><td>Customer</td><td><code>client@example.com</code></td><td><code>fitz-client</code></td><td>Account, bookings, orders and saved classes</td></tr></tbody></table></div>
 <p>Listed accounts use different role passwords; each row displays its own password and the <strong>Use</strong> button fills it.</p>
 <p>Implementation:</p>
@@ -142,7 +139,7 @@ LICENSE_ENFORCEMENT=1</code></pre>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
 </footer>

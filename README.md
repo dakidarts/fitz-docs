@@ -59,7 +59,7 @@ More captures and a guided tour live in the [feature tour](https://fitz.dakidart
 | `codester` | No Dakidarts client; Codester marketplace licence applies | Sold on Codester |
 | `demo` | Read-only environment (`FITZ_ENV=demo`) | Public preview at demo-fitz.dakidarts.com |
 
-Dakidarts® enforces LicenseHub with a compiled-in marker, signed certificate and write gate.
+This manual and README document the Codester edition: it ships without the LicenseHub client, activation screen or runtime lock, so every feature works offline under the Codester marketplace licence.
 
 ## Quick start
 
@@ -127,7 +127,7 @@ apps/services/     client-work inquiries, engagements, proposals
 apps/newsletter/   subscribers, campaigns, Email Studio, templates, providers
 apps/media_library/ assets, folders, variants, drawer, lightbox, S3/CDN settings
 apps/taxonomy/ search/ notifications/ banners/ support/ analytics/
-apps/licensing/    LicenseHub client (Dakidarts edition only)
+
 apps/dashboard/    /space/ console: navigation, resources, forms, views
 templates/         public (Fitz design), dashboard, account, emails
 static/site/       Fitz public CSS/JS (built from assets/ + build_i18n.py)

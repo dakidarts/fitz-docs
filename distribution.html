@@ -40,20 +40,20 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html" class="active">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Commerce & payments</a><a href="services.html">Fitness & services workspace</a><a href="newsletter.html">Newsletter & email</a><a href="banners.html">Banner Studio</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html" class="active">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>codester edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Ship</span></div>
       <h1>Distribution</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#the-edition-marker">The edition marker</a><a class="" href="#dakidarts-licensehub">Dakidarts® LicenseHub</a><a class="" href="#codester">Codester</a><a class="" href="#demo">Demo</a><a class="" href="#building-archives">Building archives</a><a class="" href="#release-checklist">Release checklist</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#the-edition-marker">The edition marker</a><a class="" href="#licensing-in-this-archive">Licensing in this archive</a><a class="" href="#codester">Codester</a><a class="" href="#demo">Demo</a><a class="" href="#building-archives">Building archives</a><a class="" href="#release-checklist">Release checklist</a></nav>
 
 <p>FITZ ships in three editions from one source tree.</p>
 <div class="table-wrap"><table><thead><tr><th>Edition</th><th><code>FITZ_EDITION</code></th><th>License</th><th>Runtime lock</th><th>Intended use</th></tr></thead><tbody><tr><td>Dakidarts®</td><td><code>dakidarts</code></td><td>LicenseHub</td><td>Yes (production default)</td><td>Sold on dakidarts.com</td></tr><tr><td>Codester</td><td><code>codester</code></td><td>Marketplace license</td><td>No</td><td>Sold on Codester</td></tr><tr><td>Demo</td><td><code>demo</code></td><td>Preview only</td><td>No</td><td>Public read-only demo</td></tr></tbody></table></div>
@@ -64,27 +64,15 @@ IS_DAKIDARTS = EDITION == &quot;dakidarts&quot;
 IS_CODESTER = EDITION == &quot;codester&quot;
 IS_DEMO = EDITION == &quot;demo&quot;</code></pre>
 <p><code>config/settings.py</code> reads it into <code>DISTRIBUTION_EDITION</code>. Never branch on a hostname, a file existing or a client-side flag.</p>
-<h2 id="dakidarts-licensehub">Dakidarts® LicenseHub</h2>
-<ul>
-<li>App: <code>apps/licensing/</code> (present only in the Dakidarts® edition).</li>
-<li>Hub: <code>DAKIDARTS_LICENSEHUB_URL</code> (default <code>https://dakidarts.com</code>), endpoints</li>
-<p>under <code>/api/licensing/v1/</code>: <code>activate/</code>, <code>verify/</code>, <code>deactivate/</code>, <code>updates/check/</code>.</p>
-<li>Product key: <code>LICENSE_PRODUCT_KEY</code> (default <code>fitz</code>).</li>
-<li>Activation: <code>python manage.py license_activate &lt;KEY&gt;</code> or Space → License.</li>
-<li>The response contains an Ed25519-signed certificate (<code>dklh1.&lt;payload&gt;.&lt;sig&gt;</code>)</li>
-<p>which is verified locally with the published public key before the license is trusted.</p>
-<li><code>LicenseLockMiddleware</code> blocks only unsafe methods, returning <strong>402</strong> with</li>
-<p><code>errors/license_required.html</code> (or JSON for API/AJAX). Reads, sign-in and <code>/space/license/</code> stay available so the owner can activate.</p>
-<li><code>LICENSE_ENFORCEMENT</code> defaults to on in production for the Dakidarts®</li>
-<p>edition and off otherwise. <code>.env.example</code> ships it off for development.</p>
-</ul>
+<h2 id="licensing-in-this-archive">Licensing in this archive</h2>
+<p>This Codester edition ships without the Dakidarts® LicenseHub client, license activation screen, enforcement middleware or runtime lock. No purchase key or activation step applies. Every feature works offline under the applicable marketplace licence. Only the separate Dakidarts® direct edition includes LicenseHub.</p>
 <h2 id="codester">Codester</h2>
 <p><code>scripts/build_distribution.py --edition codester</code>:</p>
 <ul>
 <li>rewrites <code>config/edition.py</code>,</li>
 <li>removes <code>apps/licensing/</code>, its templates, URLs, middleware, context</li>
 <p>processor and settings block,</p>
-<li>removes license references from <code>.env.example</code> and the manual,</li>
+<li>removes licensing settings from <code>.env.example</code> and the manual,</li>
 <li>scans the archive for forbidden strings, personal paths and secrets,</li>
 <li>runs <code>manage.py check</code> before zipping.</li>
 </ul>
@@ -92,8 +80,7 @@ IS_DEMO = EDITION == &quot;demo&quot;</code></pre>
 <h2 id="demo">Demo</h2>
 <p>The demo is the Codester code with:</p>
 <pre><code class="language-env">FITZ_ENV=demo
-FITZ_EDITION=demo
-LICENSE_ENFORCEMENT=0</code></pre>
+FITZ_EDITION=demo</code></pre>
 <p><code>DemoReadOnlyMiddleware</code> refuses every unsafe request (POST/PUT/PATCH/DELETE) for every user, including the owner. Auth, language switching, preview and health are allowlisted. JSON/AJAX gets <code>403 demo_read_only</code>; forms get a warning and redirect. Do not add a bypass for staff.</p>
 <p>The demo UI shows a purchase banner from <code>DEMO_PURCHASE_URL</code> / <code>DEMO_SHOP_URL</code>, hides write controls and disables downloads.</p>
 <h2 id="building-archives">Building archives</h2>
@@ -111,9 +98,8 @@ LICENSE_ENFORCEMENT=0</code></pre>
 <li>Archives built and unzipped once; <code>manage.py check</code> runs in each.</li>
 <li>No <code>.env</code>, database, media, personal path or secret in any archive.</li>
 <li>Demo archive deployed to the VPS and probed at <code>/health/ready/</code>.</li>
-<li>Dakidarts® archive activated against LicenseHub on a clean install.</li>
 </ol>
-      <nav class="docs-pager"><a class="prev" href="licensing.html"><span>Previous</span>Licensing</a><a class="next" href="testing.html"><span>Next</span>Testing</a></nav>
+      <nav class="docs-pager"><a class="prev" href="deployment.html"><span>Previous</span>Deployment</a><a class="next" href="testing.html"><span>Next</span>Testing</a></nav>
     </article>
   </main>
 </div>
@@ -125,7 +111,7 @@ LICENSE_ENFORCEMENT=0</code></pre>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/fitz" target="_blank" rel="noopener">Buy FITZ</a><a href="https://fitz.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 FITZ. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">demo-fitz.dakidarts.com</a></span></div>
 </footer>
