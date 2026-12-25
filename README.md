@@ -7,7 +7,7 @@
     <img alt="version: 1.0.0" src="assets/badges/version.svg">
     <img alt="django: 5.2" src="assets/badges/django.svg">
     <img alt="python: 3.11 - 3.14" src="assets/badges/python.svg">
-    <img alt="tests: 678 passing" src="assets/badges/tests.svg">
+    <img alt="tests: 685 passing" src="assets/badges/tests.svg">
     <img alt="locales: 6 incl. RTL" src="assets/badges/locales.svg">
     <img alt="license: commercial" src="assets/badges/license.svg">
   </p>
@@ -33,7 +33,7 @@ Nothing buyer-facing is hardcoded: brand name, logo, favicon, contacts, socials,
 <tr><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/email-studio.png" alt="Email Studio - Editable transactional and notification templates with live scaled previews." width="100%"></a><br><strong>Email Studio</strong> — <sub>Every app email as an editable template with live scaled previews.</sub></td><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/email-editor.png" alt="Email editor - Block-based Email Studio with layers, rich text, media picker and device previews." width="100%"></a><br><strong>Email editor</strong> — <sub>12 block types, media library picker, undo/redo and device previews.</sub></td></tr>
 <tr><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/banner-studio.png" alt="Banner Studio - Popup, slide-in, image and video templates with live device preview and targeting." width="100%"></a><br><strong>Banner Studio</strong> — <sub>26 popup, slide-in, media and announcement presets with live preview.</sub></td><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/media-drawer.png" alt="Media drawer - Metadata, variants, usage telemetry and actions in one scrollable detail drawer." width="100%"></a><br><strong>Media drawer</strong> — <sub>Metadata, variants, usage scan and actions in a telemetry drawer.</sub></td></tr>
 <tr><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/media-lightbox.png" alt="Media lightbox - Responsive full-image lightbox with zoom, rotate, pan, facts panel and keyboard controls." width="100%"></a><br><strong>Media lightbox</strong> — <sub>Full-image preview with zoom, rotate, pan, keyboard and facts panel.</sub></td><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/account.png" alt="Customer account - Profile photo, membership spotlight, attendance, orders, bookings and support." width="100%"></a><br><strong>Customer account</strong> — <sub>Profile photo, membership spotlight, orders, bookings and support.</sub></td></tr>
-<tr><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/console.png" alt="Studio overview - Traffic, queues, recent orders and activity." width="100%"></a><br><strong>Staff console</strong> — <sub>Traffic, orders, queues, services, media and health with role gates.</sub></td><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/product.png" alt="Product page - Gallery, license options, price and checkout." width="100%"></a><br><strong>Shop and checkout</strong> — <sub>Product galleries, coupons, payments, invoices and digital downloads.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/console.png" alt="Studio overview - Traffic, queues, recent orders and activity." width="100%"></a><br><strong>Staff console</strong> — <sub>Traffic, orders, queues, services, media and health with role gates.</sub></td><td width="50%" valign="top"><a href="https://fitz.dakidarts.com/features.html"><img src="assets/shots/product.png" alt="Product page - Product story, at-a-glance facts, price and direct checkout." width="100%"></a><br><strong>Shop and checkout</strong> — <sub>Product galleries, coupons, payments, invoices and digital downloads.</sub></td></tr>
 </table>
 
 More captures and a guided tour live in the [feature tour](https://fitz.dakidarts.com/features.html).
@@ -101,7 +101,7 @@ python scripts/build_distribution.py --edition all --version 1.0.0
 | [Newsletter & email](https://fitz.dakidarts.com/newsletter.html) | Email Studio, templates, campaigns, providers and webhooks. |
 | [Commerce](https://fitz.dakidarts.com/commerce.html) | Products, checkout, providers, webhooks and refunds. |
 | [Deployment](https://fitz.dakidarts.com/deployment.html) | Production setup, probes, media, backups and scheduled work. |
-| [Testing & QA](https://fitz.dakidarts.com/testing.html) | How to run the 678-test suite and what it covers. |
+| [Testing & QA](https://fitz.dakidarts.com/testing.html) | How to run the 685-test suite and what it covers. |
 
 ## Testing
 
@@ -111,7 +111,7 @@ python scripts/build_distribution.py --edition all --version 1.0.0
 .venv/bin/python manage.py test apps
 ```
 
-Current source edition: **678 automated tests** covering the public site, CMS draft/publish and SEO, Email Studio, Banner Studio, media drawer/lightbox/storage, commerce and webhooks, fitness operations, roles, i18n and the console.
+Current source edition: **685 automated tests** covering the public site, CMS draft/publish and SEO, Email Studio, Banner Studio, media drawer/lightbox/storage, commerce and webhooks, fitness operations, roles, i18n and the console.
 
 ## Project layout
 

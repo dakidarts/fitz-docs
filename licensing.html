@@ -47,13 +47,13 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Ship</span></div>
       <h1>Licensing</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#activate">Activate</a><a class="" href="#what-the-license-unlocks">What the license unlocks</a><a class="" href="#verify-deactivate-update">Verify, deactivate, update</a><a class="" href="#offline-behaviour">Offline behaviour</a><a class="" href="#codester-edition">Codester edition</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#activate">Activate</a><a class="" href="#what-the-license-unlocks">What the license unlocks</a><a class="" href="#verify-deactivate-update">Verify, deactivate, update</a><a class="" href="#offline-behaviour">Offline behaviour</a><a class="" href="#codester-edition">Codester edition</a><a class="" href="#licensehub-v1-contract-verified-v1-0-0">LicenseHub v1 contract — verified v1.0.0</a></nav>
 
 <p>The Dakidarts® edition activates against the LicenseHub at <code>https://dakidarts.com/api/licensing/v1/</code>.</p>
 <h2 id="activate">Activate</h2>
@@ -71,6 +71,16 @@
 <p>If the hub is unreachable, the last known license state is kept. An expired, revoked or invalid license locks writes on the next request. There is no client-side bypass.</p>
 <h2 id="codester-edition">Codester edition</h2>
 <p>Codester builds ship without the licensing app, without a key field and without any runtime lock. Nothing in this page applies to them.</p>
+<h2 id="licensehub-v1-contract-verified-v1-0-0">LicenseHub v1 contract — verified v1.0.0</h2>
+<ul>
+<li>Product: fitz (LicenseHub code FITZ); endpoints live under {DAKIDARTS_LICENSEHUB_URL}/api/licensing/v1/.</li>
+<li>Endpoints: activate, verify, deactivate, heartbeat, updates/check.</li>
+<li>Activation payload: license_key, installation_id, domain, environment, fingerprint, version, product; verify/heartbeat/deactivate use license_key + installation_id (heartbeat also sends version, domain); updates/check sends license_key, installation_id, current_version, channel (stable).</li>
+<li>Responses return valid, license, activation, certificate (dklh1.&lt;payload&gt;.&lt;signature&gt;), certificate_payload, public_key, key_id, policy and server_time. The client verifies the Ed25519 signature before trusting claims and stores the certificate plus public key for offline grace while LicenseHub is unreachable.</li>
+<li>updates/check returns update_available, current_version, latest, release, available_releases, download_url and download_expires_in; release fields include version, notes, published_at, artifact_sha256, download_url and artifacts.</li>
+<li>Verified in this release: updates/check now sends current_version and channel (was version).</li>
+<li>See docs/ in this workspace for installation, editions and release notes; never edit the buyer HTML documentation site for internal protocol changes.</li>
+</ul>
       <nav class="docs-pager"><a class="prev" href="deployment.html"><span>Previous</span>Deployment</a><a class="next" href="distribution.html"><span>Next</span>Distribution</a></nav>
     </article>
   </main>

@@ -47,13 +47,13 @@
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-fitz.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>FITZ 1.0.0</span><span>dakidarts edition</span><span>25 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Start here</span></div>
       <h1>Overview</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#quick-start">Quick start</a><a class="" href="#what-is-inside">What is inside</a><a class="" href="#editions-distributions">Editions &amp; distributions</a><a class="" href="#deployment">Deployment</a><a class="" href="#tests">Tests</a><a class="" href="#project-layout">Project layout</a><a class="" href="#licence">Licence</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#quick-start">Quick start</a><a class="" href="#what-is-inside">What is inside</a><a class="" href="#editions-distributions">Editions &amp; distributions</a><a class="" href="#deployment">Deployment</a><a class="" href="#tests">Tests</a><a class="" href="#project-layout">Project layout</a><a class="" href="#licence">Licence</a><a class="" href="#demo-access-chooser">Demo access chooser</a></nav>
 
 <p>FITZ is a complete, rebrandable Django platform for a multi-club gym business: a public website (programs, schedule, coaches, clubs, pricing, shop, journal, projects), a Shopify-style Content Studio, a full-screen Email Studio and Banner Studio, a <code>/space/</code> staff console (dashboard framework in the Dakidarts shared style), commerce with paid memberships, support, media library with runtime S3/CloudFront storage and a responsive media lightbox, first-party analytics and six fully wired languages (en, fr, es, de, pt, ar-RTL) with hand-written catalogues.</p>
 <p>Nothing buyer-facing is hardcoded: brand name, logo, favicon, contacts, socials, menus, colours, fonts and legal copy live in <strong>Space → Settings</strong> (database-driven SiteSettings / ThemeSettings) and re-theme the public site, console, auth pages and emails instantly.</p>
@@ -100,7 +100,7 @@ python scripts/build_i18n.py    # regenerate the public-site language bundle</co
 <p>Gunicorn + Nginx on the Dakidarts VPS: app in the operator's djapps directory, Gunicorn <code>127.0.0.1:8048</code>, demo at https://demo-fitz.dakidarts.com, docs at https://fitz.dakidarts.com. See <code>deploy/demo/README.md</code> and <code>docs/DEPLOYMENT.md</code>.</p>
 <h2 id="tests">Tests</h2>
 <pre><code class="language-bash">python manage.py test apps</code></pre>
-<p>The current source edition carries <strong>678 automated tests</strong>. Browser QA covers the public pages, all console surfaces and 390 px layouts; media/lightbox, Email Studio, Banner Studio, CMS Studio/SEO, storage/CDN and account workflows have dedicated test modules.</p>
+<p>The current source edition carries <strong>685 automated tests</strong>. Browser QA covers the public pages, all console surfaces and 390 px layouts; media/lightbox, Email Studio, Banner Studio, CMS Studio/SEO, storage/CDN and account workflows have dedicated test modules.</p>
 <h2 id="project-layout">Project layout</h2>
 <pre><code class="language-">config/            settings, URLs, WSGI/ASGI, locked edition marker
 apps/core/         settings/theme/menus/audit/health, seed + backup commands
@@ -124,6 +124,20 @@ deploy/            systemd/Nginx/release kits + demo kit (port 8048)
 scripts/           build_distribution, build_documentation, capture shots</code></pre>
 <h2 id="licence">Licence</h2>
 <p>Commercial template. The buyer's licence is defined by the edition purchased (Dakidarts® or Codester). Third-party dependencies keep their own licences.</p>
+<h2 id="demo-access-chooser">Demo access chooser</h2>
+<p>In demo mode the login page shows a <strong>Demo access</strong> card above the sign-in form. Each account has a <strong>Use</strong> button that fills the form's login/username/email and password fields (visitor then presses Sign in). The card is rendered only when demo mode is active and is intentionally absent from production / Dakidarts editions.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Login</th><th>Password</th><th>Detail</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@fitz.example.com</code></td><td><code>DEMO_ACCOUNT_PASSWORD</code></td><td>Console, Studio, classes and memberships</td></tr><tr><td>Content editor</td><td><code>editor@fitz.example.com</code></td><td><code>fitz-editor</code></td><td>Dashboard, Studio, pages and media</td></tr><tr><td>Customer</td><td><code>client@example.com</code></td><td><code>fitz-client</code></td><td>Account, bookings, orders and saved classes</td></tr></tbody></table></div>
+<p>Listed accounts use different role passwords; each row displays its own password and the <strong>Use</strong> button fills it.</p>
+<p>Implementation:</p>
+<ul>
+<li><code>apps/core/demo_access.py</code> — account list, password lookup and demo-mode gate (<code>demo_access_context</code>).</li>
+<li><code>apps.core.demo_access.demo_access_context</code> — registered in the template context processors.</li>
+<li><code>templates/partials/demo_access.html</code> — card markup, included by the login template.</li>
+<li><code>static/demo-access.css</code> / <code>static/demo-access.js</code> — styling and form-fill behaviour.</li>
+<li>Demo-mode flag: <code>bool(getattr(settings, 'DEMO_MODE', False)) or getattr(settings, 'DISTRIBUTION_EDITION', '') == 'demo'</code>.</li>
+<li>Verify locally with <code>scripts/local_validate.py</code> then <code>scripts/verify_demo_access.py</code> in <code>~/dakidarts-infra</code></li>
+<p>(GETs the login page, checks every account/password is rendered, and POSTs each login).</p>
+</ul>
       <nav class="docs-pager"><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
     </article>
   </main>
